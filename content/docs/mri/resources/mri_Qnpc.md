@@ -31,16 +31,18 @@ O que muda na importação:
 - `/npc` abre o painel (só para quem tem a permissão `command.npc`, que o grupo `admin` já recebe).
 - O painel também aparece como aba **NPCs** no mri_Qadmin e no item **NPC** do menu gerencial.
 - **Novo NPC**: escolha o modelo e clique em **Posicionar no mundo**. O painel some e uma prévia do NPC segue onde você mira. As setas e a roda do mouse giram, **E** confirma e **Backspace** cancela.
-- O editor fica em abas: **Aparência** (modelo, posição e animação), **Tipo e lugares** (NPC comum, que pode morrer ou guarda, o movimento e os outros lugares por horário), **Conversa** (interação, conversa e voz) e **Regras** (acesso, quando aparece e horário). Guarda só tem as duas primeiras; NPC de outro script tem Aparência e Conversa.
+- O editor fica em abas: **Aparência** (modelo, posição e animação), **Tipo e lugares** (NPC comum, que pode morrer ou guarda, o movimento e os outros lugares), **Conversa** (interação, conversa e voz) e **Regras** (acesso, quando aparece e horário). Guarda só tem as duas primeiras; NPC de outro script tem Aparência e Conversa.
 - No meio do painel fica o mapa da cidade com um pino por NPC (pessoa, escudo para guarda, código para NPC de outro script). Clicar no pino abre o NPC, e o selecionado mostra a rota com as paradas e um relógio em cada outro lugar por horário.
 - **Presets de ped**: na galeria de modelos, a aba **Presets** guarda peds freemode montados do seu jeito. Dê um nome, escolha **Homem** ou **Mulher** e clique em **Vestir e salvar**: o painel some e o menu de aparência do mri_Qappearance abre em você, com rosto, cabelo, maquiagem, roupas, acessórios e tatuagens. Ao salvar, o preset fica gravado no banco e você volta a ser você (vida e colete também voltam). Escolha o preset na galeria para o NPC usar. **Mudar a aparência** abre o menu de novo e todos os NPCs com aquele preset mudam na hora; apagar o preset deixa esses NPCs com o freemode simples. Vale para NPC parado, com rota, guarda e NPC que pode morrer. Ao importar NPCs de outro servidor, o preset não vem junto.
 - **Animação**: emote do catálogo do rpemotes (com objetos, como prancheta e café), cenário do GTA ou dicionário e clipe manuais.
 - **Interação**: target ou tecla E por perto. Depois escolha o que acontece:
   - **Abrir conversa**: falas com até 4 respostas cada. Uma resposta pode levar para outra fala, encerrar, marcar um local no GPS, disparar um evento ou rodar um comando. **Variar a fala** dá até 3 outras versões da mesma fala, e uma delas é sorteada cada vez. Embaixo de cada resposta dá para ligar:
+    - **Abrir loja** (tipo de resposta, com o `mri_Qshops`): abre a loja escolhida, em comprar ou vender, do jeito que ela está configurada, com a câmera parada no NPC. Ao fechar a loja, a conversa volta na mesma fala. Funciona em todos os lugares do NPC.
     - **Cobra**: dinheiro, banco ou item do ox_inventory. Quem não tem o suficiente vê o aviso e continua na conversa.
     - **Entrega**: dinheiro, banco ou item, até 10 coisas na mesma resposta (**Entregar mais uma coisa**). Se a mochila não tiver espaço pra tudo, nada é cobrado nem entregue. Cobra e Entrega juntos fazem uma loja ou uma troca ("me traz 5 peixes e te dou R$ 200"). O preço e o que a pessoa recebe aparecem ao lado da resposta.
-    - **Entrega carro**: um carro sempre igual ou sorteado de uma lista (só carros e motos do qbx_core, com foto), com combustível e a opção de já entregar sentado. **Marcar vagas no mundo**: o painel some e um carro transparente segue a mira; setas ou rodinha giram, clique ou **E** marca cada vaga, Backspace desfaz, Enter conclui e Esc cancela. O carro sai na primeira vaga livre, entra na garagem do personagem (qbx_vehicles) e a chave vai pro jogador (mri_Qcarkeys ou qbx_vehiclekeys). Sem vaga livre, o jogador é avisado e não perde nada.
+    - **Entrega carro**: um carro sempre igual ou sorteado de uma lista (só carros e motos do qbx_core, com foto), com combustível e a opção de já entregar sentado. **Marcar vagas no mundo**: o painel some e um carro transparente segue a mira; setas ou rodinha giram, clique ou **E** marca cada vaga, Backspace desfaz, Enter conclui e Esc cancela. O carro sai na primeira vaga livre, entra na garagem do personagem (qbx_vehicles) e a chave vai pro jogador (mri_Qcarkeys ou qbx_vehiclekeys). Sem vaga livre, o jogador é avisado e não perde nada. **Alugar** em vez de **Dar**: o veículo (carro, moto ou barco, com a vaga marcada na água) não vai para a garagem, a chave é temporária e ele dura 15, 30, 60 ou 120 minutos; some quando o tempo acaba ou o jogador sai do servidor. Um aluguel por jogador. A resposta do tipo **Devolver veículo alugado** só aparece para quem alugou com aquele NPC e recolhe o veículo se ele estiver a até 30 m do NPC ou de uma vaga, devolvendo nada, 20% ou 50% do que a resposta de aluguel cobrou (dinheiro ou banco).
     - **Precisa ter item**: a resposta só aparece para quem tem o item (e a quantidade).
+    - **Nível mínimo**: a resposta só aparece para quem tem aquele nível numa habilidade do `mri_Qrpg` (habilidade e nível pela lista). O servidor confere o nível de novo ao escolher. Sem o mri_Qrpg a opção não aparece, e uma resposta que já tinha nível fica escondida.
     - **Só para alguns empregos**: a resposta só aparece para quem tem um dos empregos ou gangues escolhidos.
     - **Tempo para repetir**: depois de escolher, a resposta some para aquele personagem por 10 min, 1 hora, 1 dia ou para sempre (**Uma vez por personagem**). **Uma vez por conta** vale pra conta inteira: outro personagem da mesma pessoa também não vê mais a resposta. O tempo fica gravado no banco e vale mesmo depois de reconectar. Ele é ligado à posição da resposta: mudar a ordem das respostas da fala zera os tempos dela. Num NPC salvo, **Quem já recebeu** lista quem escolheu a resposta (nome, placa do carro e data), com busca e **Liberar**, que deixa a pessoa escolher de novo.
     - **Lembrar**: escolhe em qual fala a próxima conversa com esse NPC começa, para aquele personagem. Serve para missão em etapas ("já te dei a encomenda, volta quando entregar") e para cumprimentar quem volta.
@@ -49,7 +51,7 @@ O que muda na importação:
   - **Evento no cliente**, **Evento no servidor** ou **Comando**.
 - **Rota**: em vez de ficar parado, o NPC anda. Clique em **Marcar rota no mundo**: o painel some, você mira e aperta **E** em cada parada (Backspace desfaz, Enter conclui) e vê a linha do caminho no chão. Se a última parada fica perto do início ele dá a volta; senão faz ida e volta. Escolha o que ele faz nas paradas (passa direto, para um pouco ou fica um tempo, com a animação) e se anda ou corre. Todos os jogadores veem o NPC no mesmo trecho. Quando alguém conversa com ele, ele para e segue depois.
 - **Andar pela área**: a terceira opção do **Movimento**, ao lado de **Parado** e **Rota**. O NPC anda pela calçada até um ponto da área, para um tempo fazendo alguma coisa (mexe no celular, fuma, olha vitrine, toma café ou a animação que você escolheu) e segue para outro ponto, como um morador da região. Onde não tem calçada (parque, interior) ele fica no lugar. Escolha o tamanho (**Pequena** 10 m, **Média** 25 m ou **Grande** 50 m); o olho mostra a área no chão (Backspace volta). Cada jogador vê o NPC andando do seu jeito, então ele pode estar em pontos diferentes para duas pessoas. Quando alguém conversa com ele, ele para e segue depois. Guarda e NPC que pode morrer só ficam parados ou fazem rota.
-- **Outros lugares por horário**: o mesmo NPC aparece em outro lugar em certas horas do jogo, com a mesma conversa e os mesmos usos. Clique em **Marcar lugar no mundo**, posicione como o NPC principal e escolha as horas (**Chega às**, **Sai às**) e se ele fica **Parado** ou **Anda pela área**. Dá até 6 lugares. Fora desses horários ele fica no lugar principal (ou some, se o lugar principal tiver **Horário**). Na troca de hora ele some com fade e aparece no outro lugar. Se dois lugares cobrem a mesma hora, vale o de cima. Guarda e NPC que pode morrer não têm outros lugares.
+- **Outros lugares**: o mesmo NPC aparece em outro lugar, com a mesma conversa, os mesmos usos e a mesma memória dos personagens. Cada lugar é **Ao mesmo tempo** (fica lá o tempo todo e também no lugar principal, como duas filiais; cada jogador fala com o que estiver perto, e a zona segura vale nos dois) ou **Por horário** (só em certas horas do jogo). Clique em **Marcar lugar no mundo**, posicione como o NPC principal e, no **Por horário**, escolha as horas (**Chega às**, **Sai às**) e se ele fica **Parado** ou **Anda pela área**. Dá até 6 lugares. Fora dos horários ele fica no lugar principal (ou some, se o lugar principal tiver **Horário**). Na troca de hora ele some com fade e aparece no outro lugar. Se dois lugares cobrem a mesma hora, vale o de cima. Guarda e NPC que pode morrer não têm outros lugares.
 - **Fala por voz (IA)**: aparece com o mri_npctalk ligado. Escolha a personalidade (comerciante, policial, membro de gangue...) e escreva quem ele é. O jogador segura a tecla de falar do mri_npctalk (V) olhando para o NPC e conversa pelo microfone; o NPC responde com voz, no personagem, e lembra de cada personagem entre uma conversa e outra. A conversa do painel continua valendo. NPC do mri_Qnpc sem essa opção não fala por voz.
 - **Quando aparece**: para missões. **Só depois de liberado** mostra o NPC só para quem foi liberado; **Até ser liberado** esconde dele depois. Libere pela conversa de outro NPC (resposta **Liberar NPC**, escolhendo qual) ou por script. O NPC aparece e some com fade na hora.
 - **Horário**: o NPC fica no lugar principal só entre duas horas do relógio do jogo (ex.: 06:00 até 20:00, ou 20:00 até 06:00 para a noite). Fora do horário ele some com fade e volta na hora certa.
@@ -77,6 +79,18 @@ AddEventHandler('mri_Qnpc:answered', function(src, npcId, nodeId, index) end)
 ```
 
 - No cliente, quando uma conversa do painel fecha: `AddEventHandler('mri_Qnpc:dialogClosed', function(npcId, nodeId) end)` (`nodeId` é a última fala mostrada).
+
+## Pacotes do Workshop
+
+Um pacote do Workshop (módulo do mri_Qbox) grava NPCs como os do painel, com a marca `package = { id, key, version }`. Instalar de novo o mesmo pacote atualiza esses NPCs no lugar (mesmo id, mesma memória dos personagens) e apaga os que o pacote não traz mais. Mexer no NPC pelo painel mantém a marca; NPC importado de outro servidor chega sem ela.
+
+```lua
+local ids, err = exports.mri_Qnpc:InstallPackage('hunter', '1.0.0', {
+    { key = 'master', name = 'Mestre da Caça', model = 'cs_fabien', coords = vec3(17.04, 3688.28, 38.68), heading = 147.12, ... },
+})                                             -- ids = { master = 31 }; err: invalid | invalid_npc | database
+exports.mri_Qnpc:ListPackage('hunter')         -- { { key, id, name, version } }
+exports.mri_Qnpc:RemovePackage('hunter')       -- quantos NPCs apagou
+```
 
 ## Missões por script
 
@@ -170,6 +184,16 @@ As respostas aparecem na primeira fala da conversa do NPC #12, depois das dele, 
 exports.mri_Qnpc:GetNpcPed(12)      -- cliente: o ped do NPC #12 perto do jogador, ou nil
 exports.mri_Qnpc:GetNpcByPed(ped)   -- cliente: o NPC daquele ped, ou nil
 exports.mri_Qnpc:ListNpcs()         -- servidor: todos os NPCs em forma curta (id, nome, modelo, pasta, tipo, quando aparece, falas)
+exports.mri_Qnpc:DistanceTo(12, coords, hora)   -- servidor: metros até onde o NPC #12 está nessa hora do jogo (rota inteira conta), nil se ele não está
+exports.mri_Qnpc:PositionAt(12, hora)           -- servidor: { x, y, z, w } do lugar do NPC #12 nessa hora, nil se ele não está
+```
+
+Para editores de outros scripts, que já conferem o admin do jeito deles (o mri_Qgamestudio e o mri_Qlivingcity usam):
+
+```lua
+exports.mri_Qnpc:SaveNpc(npc)        -- servidor: grava como o painel (id positivo, no banco); sem id cria. Volta { ok, npc, error }
+exports.mri_Qnpc:DeleteNpc(12)       -- servidor: apaga um NPC do painel
+exports.mri_Qnpc:SaveLook({ name = 'Visual', appearance = aparencia })   -- servidor: grava um visual (modelo freemode)
 ```
 
 Para abrir a conversa do mri_Qnpc num ped que o seu script já controla (cliente):
