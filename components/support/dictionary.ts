@@ -10,7 +10,7 @@ export const PLAN_URLS = {
   monthly: planUrl("3ed1efb1-626f-4b73-a5b8-f02bd02468a9"),
   // Semiannual is the one-time 6-month package of the monthly plan.
   semiannual: planUrl("3ed1efb1-626f-4b73-a5b8-f02bd02468a9", "6"),
-  // Yearly preselects the one-time 12-month package (Pix or card installments).
+  // Yearly preselects the one-time 12-month package (Pix); card there is the yearly renewal.
   yearly: planUrl("410fa86e-13f9-4b2d-8235-d100674312fc", "12"),
 }
 
@@ -38,8 +38,8 @@ const ptBR = {
       "O apoio é uma doação voluntária: a base continua gratuita pra todos, doando ou não. Doações não são reembolsáveis, exceto cobrança em duplicidade ou fraude.",
     pickerLabel: "Período da doação",
     monthly: { label: "Mensal", price: "R$ 100", period: "por mês, com renovação automática ou no Pix", cta: "Doar todo mês" },
-    semiannual: { label: "Semestral", price: "R$ 600", period: "por 6 meses, no Pix ou parcelado no cartão", cta: "Doar por 6 meses" },
-    yearly: { label: "Anual", price: "R$ 1.200", period: "por ano, no Pix, parcelado no cartão ou com renovação automática", cta: "Doar por 1 ano" },
+    semiannual: { label: "Semestral", price: "R$ 600", period: "por 6 meses, no Pix", cta: "Doar por 6 meses" },
+    yearly: { label: "Anual", price: "R$ 1.200", period: "por ano, no Pix ou com renovação automática no cartão", cta: "Doar por 1 ano" },
   },
   patreon: {
     title: "Fora do Brasil?",
@@ -122,8 +122,8 @@ const en: SupportDictionary = {
       "Support is a voluntary donation: the base stays free for everyone, donor or not. Donations are non-refundable, except for duplicate charges or fraud.",
     pickerLabel: "Donation period",
     monthly: { label: "Monthly", price: "R$ 100", period: "per month, auto-renewing or with Pix", cta: "Donate monthly" },
-    semiannual: { label: "6 months", price: "R$ 600", period: "for 6 months, with Pix or card installments", cta: "Donate for 6 months" },
-    yearly: { label: "Yearly", price: "R$ 1,200", period: "per year, with Pix, card installments or auto-renewing", cta: "Donate for 1 year" },
+    semiannual: { label: "6 months", price: "R$ 600", period: "for 6 months, with Pix", cta: "Donate for 6 months" },
+    yearly: { label: "Yearly", price: "R$ 1,200", period: "per year, with Pix or auto-renewing on card", cta: "Donate for 1 year" },
   },
   patreon: {
     title: "Support us on Patreon",
@@ -204,8 +204,8 @@ const ptPT: SupportDictionary = {
       "O apoio é um donativo voluntário: a base continua gratuita para todos, doando ou não. Os donativos não são reembolsáveis, exceto em caso de cobrança em duplicado ou fraude.",
     pickerLabel: "Período do donativo",
     monthly: { label: "Mensal", price: "R$ 100", period: "por mês, com renovação automática ou por Pix", cta: "Doar todos os meses" },
-    semiannual: { label: "Semestral", price: "R$ 600", period: "por 6 meses, por Pix ou em prestações no cartão", cta: "Doar por 6 meses" },
-    yearly: { label: "Anual", price: "R$ 1.200", period: "por ano, por Pix, em prestações no cartão ou com renovação automática", cta: "Doar por 1 ano" },
+    semiannual: { label: "Semestral", price: "R$ 600", period: "por 6 meses, por Pix", cta: "Doar por 6 meses" },
+    yearly: { label: "Anual", price: "R$ 1.200", period: "por ano, por Pix ou com renovação automática no cartão", cta: "Doar por 1 ano" },
   },
   patreon: {
     title: "Apoie-nos no Patreon",
@@ -286,8 +286,8 @@ const es: SupportDictionary = {
       "El apoyo es una donación voluntaria: la base sigue siendo gratuita para todos, dones o no. Las donaciones no son reembolsables, salvo cobro duplicado o fraude.",
     pickerLabel: "Período de la donación",
     monthly: { label: "Mensual", price: "R$ 100", period: "al mes, con renovación automática o con Pix", cta: "Donar cada mes" },
-    semiannual: { label: "Semestral", price: "R$ 600", period: "por 6 meses, con Pix o en cuotas con tarjeta", cta: "Donar por 6 meses" },
-    yearly: { label: "Anual", price: "R$ 1.200", period: "al año, con Pix, en cuotas con tarjeta o con renovación automática", cta: "Donar por 1 año" },
+    semiannual: { label: "Semestral", price: "R$ 600", period: "por 6 meses, con Pix", cta: "Donar por 6 meses" },
+    yearly: { label: "Anual", price: "R$ 1.200", period: "al año, con Pix o con renovación automática en tarjeta", cta: "Donar por 1 año" },
   },
   patreon: {
     title: "Apóyanos en Patreon",
