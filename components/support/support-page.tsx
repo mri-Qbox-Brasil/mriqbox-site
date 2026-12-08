@@ -7,6 +7,7 @@ import { BrazilFlag, MercadoPagoIcon, PatreonIcon, PixIcon, UsaFlag } from "@/co
 import { SupportersWall } from "@/components/supporters-wall"
 import { breadcrumb, jsonLd } from "@/lib/schema"
 import { ROUTES, type Locale } from "@/lib/i18n"
+import { PlanPicker } from "./plan-picker"
 import { PATREON_URL, PLAN_URLS, supportDictionary, type SupportDictionary } from "./dictionary"
 
 function Benefits({ items }: { items: string[] }) {
@@ -29,7 +30,7 @@ function PaymentMethods({ t }: { t: SupportDictionary }) {
     { id: "card", label: t.plans.methods.card, icon: <CreditCard className="h-4 w-4 text-muted-foreground" /> },
   ]
   return (
-    <ul className="flex flex-wrap gap-2 mb-6">
+    <ul className="flex flex-wrap gap-2">
       {methods.map((method) => (
         <li
           key={method.id}
@@ -44,11 +45,6 @@ function PaymentMethods({ t }: { t: SupportDictionary }) {
 }
 
 function BrlPlans({ t, primary }: { t: SupportDictionary; primary: boolean }) {
-  const plans = [
-    { id: "monthly", ...t.plans.monthly, href: PLAN_URLS.monthly, primary },
-    { id: "semiannual", ...t.plans.semiannual, href: PLAN_URLS.semiannual, primary: false },
-    { id: "yearly", ...t.plans.yearly, href: PLAN_URLS.yearly, primary: false },
-  ]
   return (
     <section>
       <h2 className="flex items-center gap-3 text-2xl font-bold text-foreground mb-2">
@@ -56,30 +52,7 @@ function BrlPlans({ t, primary }: { t: SupportDictionary; primary: boolean }) {
         {t.plans.title}
       </h2>
       <p className="text-sm text-muted-foreground mb-4">{t.plans.subtitle}</p>
-      <PaymentMethods t={t} />
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
-        {plans.map((plan) => (
-          <Card key={plan.id} className={`p-8 flex flex-col gap-5 ${plan.primary ? "border-primary/50" : ""}`}>
-            <div>
-              <div className="flex items-center justify-between gap-3">
-                <div className="text-xs text-muted-foreground uppercase tracking-wider font-bold">{plan.label}</div>
-                <div className="flex items-center gap-2 text-muted-foreground">
-                  <PixIcon className="h-4 w-4 text-[#32BCAD]" />
-                  <CreditCard className="h-4 w-4" />
-                </div>
-              </div>
-              <div className="text-4xl font-extrabold text-foreground mt-2">{plan.price}</div>
-              <div className="text-sm text-muted-foreground mt-1">{plan.period}</div>
-            </div>
-            <Button asChild size="lg" variant={plan.primary ? "default" : "outline"} className="w-full font-bold mt-auto">
-              <Link href={plan.href} target="_blank" rel="noopener noreferrer">
-                {plan.cta}
-                <ArrowUpRight className="w-4 h-4 ml-2" />
-              </Link>
-            </Button>
-          </Card>
-        ))}
-      </div>
+      <PlanPicker plans={t.plans} urls={PLAN_URLS} primary={primary} methods={<PaymentMethods t={t} />} />
       <p className="text-xs text-muted-foreground mt-4">{t.plans.donation}</p>
     </section>
   )

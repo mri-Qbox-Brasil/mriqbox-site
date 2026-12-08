@@ -36,14 +36,15 @@ const ptBR = {
     methods: { pix: "Pix", mercadoPago: "Mercado Pago", card: "Cartão de crédito" },
     donation:
       "O apoio é uma doação voluntária: a base continua gratuita pra todos, doando ou não. Doações não são reembolsáveis, exceto cobrança em duplicidade ou fraude.",
-    monthly: { label: "Mensal", price: "R$ 50", period: "por mês, com renovação automática ou no Pix", cta: "Doar todo mês" },
-    semiannual: { label: "Semestral", price: "R$ 300", period: "por 6 meses, no Pix ou parcelado no cartão", cta: "Doar por 6 meses" },
-    yearly: { label: "Anual", price: "R$ 600", period: "por ano, no Pix, parcelado no cartão ou com renovação automática", cta: "Doar por 1 ano" },
+    pickerLabel: "Período da doação",
+    monthly: { label: "Mensal", price: "R$ 100", period: "por mês, com renovação automática ou no Pix", cta: "Doar todo mês" },
+    semiannual: { label: "Semestral", price: "R$ 600", period: "por 6 meses, no Pix ou parcelado no cartão", cta: "Doar por 6 meses" },
+    yearly: { label: "Anual", price: "R$ 1.200", period: "por ano, no Pix, parcelado no cartão ou com renovação automática", cta: "Doar por 1 ano" },
   },
   patreon: {
     title: "Fora do Brasil?",
     text: "Apoie pelo Patreon, em dólar:",
-    price: "US$ 10/mês",
+    price: "US$ 20/mês",
     cta: "Apoiar pelo Patreon",
   },
   benefits: {
@@ -119,14 +120,15 @@ const en: SupportDictionary = {
     methods: { pix: "Pix", mercadoPago: "Mercado Pago", card: "Credit card" },
     donation:
       "Support is a voluntary donation: the base stays free for everyone, donor or not. Donations are non-refundable, except for duplicate charges or fraud.",
-    monthly: { label: "Monthly", price: "R$ 50", period: "per month, auto-renewing or with Pix", cta: "Donate monthly" },
-    semiannual: { label: "6 months", price: "R$ 300", period: "for 6 months, with Pix or card installments", cta: "Donate for 6 months" },
-    yearly: { label: "Yearly", price: "R$ 600", period: "per year, with Pix, card installments or auto-renewing", cta: "Donate for 1 year" },
+    pickerLabel: "Donation period",
+    monthly: { label: "Monthly", price: "R$ 100", period: "per month, auto-renewing or with Pix", cta: "Donate monthly" },
+    semiannual: { label: "6 months", price: "R$ 600", period: "for 6 months, with Pix or card installments", cta: "Donate for 6 months" },
+    yearly: { label: "Yearly", price: "R$ 1,200", period: "per year, with Pix, card installments or auto-renewing", cta: "Donate for 1 year" },
   },
   patreon: {
     title: "Support us on Patreon",
     text: "Monthly membership, charged in US dollars:",
-    price: "US$ 10/month",
+    price: "US$ 20/month",
     cta: "Join on Patreon",
   },
   benefits: {
@@ -200,14 +202,15 @@ const ptPT: SupportDictionary = {
     methods: { pix: "Pix", mercadoPago: "Mercado Pago", card: "Cartão de crédito" },
     donation:
       "O apoio é um donativo voluntário: a base continua gratuita para todos, doando ou não. Os donativos não são reembolsáveis, exceto em caso de cobrança em duplicado ou fraude.",
-    monthly: { label: "Mensal", price: "R$ 50", period: "por mês, com renovação automática ou por Pix", cta: "Doar todos os meses" },
-    semiannual: { label: "Semestral", price: "R$ 300", period: "por 6 meses, por Pix ou em prestações no cartão", cta: "Doar por 6 meses" },
-    yearly: { label: "Anual", price: "R$ 600", period: "por ano, por Pix, em prestações no cartão ou com renovação automática", cta: "Doar por 1 ano" },
+    pickerLabel: "Período do donativo",
+    monthly: { label: "Mensal", price: "R$ 100", period: "por mês, com renovação automática ou por Pix", cta: "Doar todos os meses" },
+    semiannual: { label: "Semestral", price: "R$ 600", period: "por 6 meses, por Pix ou em prestações no cartão", cta: "Doar por 6 meses" },
+    yearly: { label: "Anual", price: "R$ 1.200", period: "por ano, por Pix, em prestações no cartão ou com renovação automática", cta: "Doar por 1 ano" },
   },
   patreon: {
     title: "Apoie-nos no Patreon",
     text: "Subscrição mensal, cobrada em dólares:",
-    price: "US$ 10/mês",
+    price: "US$ 20/mês",
     cta: "Aderir no Patreon",
   },
   benefits: {
@@ -281,14 +284,15 @@ const es: SupportDictionary = {
     methods: { pix: "Pix", mercadoPago: "Mercado Pago", card: "Tarjeta de crédito" },
     donation:
       "El apoyo es una donación voluntaria: la base sigue siendo gratuita para todos, dones o no. Las donaciones no son reembolsables, salvo cobro duplicado o fraude.",
-    monthly: { label: "Mensual", price: "R$ 50", period: "al mes, con renovación automática o con Pix", cta: "Donar cada mes" },
-    semiannual: { label: "Semestral", price: "R$ 300", period: "por 6 meses, con Pix o en cuotas con tarjeta", cta: "Donar por 6 meses" },
-    yearly: { label: "Anual", price: "R$ 600", period: "al año, con Pix, en cuotas con tarjeta o con renovación automática", cta: "Donar por 1 año" },
+    pickerLabel: "Período de la donación",
+    monthly: { label: "Mensual", price: "R$ 100", period: "al mes, con renovación automática o con Pix", cta: "Donar cada mes" },
+    semiannual: { label: "Semestral", price: "R$ 600", period: "por 6 meses, con Pix o en cuotas con tarjeta", cta: "Donar por 6 meses" },
+    yearly: { label: "Anual", price: "R$ 1.200", period: "al año, con Pix, en cuotas con tarjeta o con renovación automática", cta: "Donar por 1 año" },
   },
   patreon: {
     title: "Apóyanos en Patreon",
     text: "Membresía mensual, cobrada en dólares:",
-    price: "US$ 10/mes",
+    price: "US$ 20/mes",
     cta: "Unirme en Patreon",
   },
   benefits: {
