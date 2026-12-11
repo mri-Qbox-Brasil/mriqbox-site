@@ -50,8 +50,10 @@ O painel, o comando e todas as ações do servidor usam a mesma ACE: `command.st
 
 ## O painel
 
-- **Lista** à esquerda, com busca pelo nome. O escudo amarelo indica baú com regra de acesso; a chave, baú com senha; as duas pessoas, baú por personagem. Embaixo, em **De outros scripts**, ficam os baús que outros resources criaram.
-- **Mapa** no meio, com um pino por baú. Clique no pino para abrir o baú no editor.
+- **Lista** à esquerda, com busca pelo nome ou pela pasta. O escudo amarelo indica baú com regra de acesso; a chave, baú com senha; as duas pessoas, baú por personagem. Embaixo, em **De outros scripts**, ficam os baús que outros resources criaram.
+- **Pastas**: embaixo do nome de cada baú, escolha uma pasta da lista ou crie uma digitando. A lista agrupa por pasta ("Sem pasta" por último), cada pasta abre e fecha, e o interruptor dela liga ou desliga todos os baús de uma vez. Sem nenhuma pasta, a lista fica sem grupos.
+- **Ligado/Desligado**: baú desligado continua salvo e aparece apagado no painel, mas some do jogo e ninguém abre. Os itens ficam guardados, e a staff abre pelo painel.
+- **Mapa** no meio, com um pino por baú. Clique no pino para abrir o baú no editor. O baú escolhido ganha um cartão em cima do mapa com **Ir até lá**, que escurece a tela, carrega o lugar e põe você num ponto de chão firme.
 - **Editor** à direita, em três abas:
   - **Baú**: objeto, posição no mundo, um baú por personagem, espaços, peso máximo e texto do olhinho.
   - **Acesso**: quem abre, item exigido e senha.
@@ -148,7 +150,7 @@ Duas diferenças de comportamento em relação à v1: um baú com emprego e gang
 
 | Tabela | O que guarda |
 |---|---|
-| `mri_qstashes_stashes` | Um baú por linha: nome, posição (tamanho 0 = ponto), objeto, capacidade, acesso (JSON), por personagem, item, senha, texto do olhinho e webhook |
+| `mri_qstashes_stashes` | Um baú por linha: nome, posição (tamanho 0 = ponto), objeto, capacidade, acesso (JSON), por personagem, item, senha, texto do olhinho, webhook, pasta, desligado e o pacote do Workshop que o instalou |
 | `mri_qstashes_settings` | Os padrões da aba Ajustes e a marca da importação da v1 |
 | `mri_qstashes_kinds` | Os tipos de baú de jogador: nome, item, objeto e níveis (JSON) |
 | `mri_qstashes_placed` | Um baú de jogador colocado por linha: tipo, dono (Citizen ID), posição, direção e nível. O inventário dele é `mri_Qstashes_p<id>` |
@@ -166,7 +168,14 @@ exports.mri_Qstashes:SaveStash(stash)        -- sem id cria, com id edita; devol
 exports.mri_Qstashes:RemoveStash(id)         -- devolve ok, erro
 exports.mri_Qstashes:GetInventoryId(id)      -- 'mri_Qstashes<id>', para usar no ox_inventory
 exports.mri_Qstashes:SetExternalStashes(list, info) -- baús de outro resource no painel (abaixo)
+
+-- Workshop do mri_Qbox: um pacote instala os seus baús por chave
+exports.mri_Qstashes:InstallPackage(packageId, version, list) -- devolve { [key] = id }, ou nil e o erro
+exports.mri_Qstashes:ListPackage(packageId)   -- { key, id, name, version }[]
+exports.mri_Qstashes:RemovePackage(packageId) -- quantos saíram
 ```
+
+No `InstallPackage`, cada baú da lista tem uma `key` (letras, números, `_` e `-`) e os campos do `SaveStash`, inclusive `folder`. Reinstalar o pacote atualiza os baús pela chave, mantém o id (e os itens dentro) e respeita a pasta e o liga/desliga que o admin escolheu; o que saiu do pacote é apagado.
 
 `SetExternalStashes` troca a lista inteira do resource que chama:
 
@@ -192,6 +201,8 @@ Formato do baú no `SaveStash`:
     password = '',
     targetLabel = '',
     webhook = '',
+    folder = '',      -- pasta da lista, até 40 letras
+    disabled = false, -- true: fora do jogo, itens guardados
 }
 ```
 

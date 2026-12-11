@@ -86,11 +86,12 @@ As demais tabelas continuam **exclusivas do `config.lua`** e só mudam com resta
 | `Config.OpenMenu` | string | `'I'` | Tecla que abre o menu de configurações |
 | `Config.UseMPH` | boolean | `false` | Unidade padrão: `false` = km/h, `true` = MPH. Vale para quem ainda não escolheu no menu |
 | `Config.MinimapFitX` / `Y` / `W` / `H` | number | `0` / `0` / `1` / `1` | Ajuste fino do contorno do minimapa (deslocamento em vh e multiplicador de tamanho). Gravado pelo editor de posições |
-| `Config.CompassEnabled` | boolean | `true` | `false` esconde a bússola de todos (fita, Radar, ruas e localização) e tira as opções do menu. Também no painel Servidor (aba HUD, Elementos) |
+| `Config.CompassEnabled` | boolean | `true` | `false` esconde a bússola de todos (fita e Radar) e tira as opções dela do menu; as ruas seguem o `ShowStreets`. Também no painel Servidor (aba HUD, Elementos) |
 | `Config.ShowServerId` / `Config.ShowPassport` | boolean | `true` / `true` | Mostram o ID do servidor e o passaporte do personagem, cada um com seu interruptor. Também no painel Servidor (aba HUD, Elementos) |
-| `Config.ShowJob` / `Config.ShowGang` | boolean | `false` / `false` | Selos com o emprego e o cargo (apagado fora de serviço) e com a gangue e o cargo, ao lado do ID. Também no painel Servidor (aba HUD, Elementos) |
+| `Config.ShowJob` / `Config.ShowGang` | boolean | `true` / `true` | Selos com o emprego e o cargo (apagado fora de serviço) e com a gangue e o cargo, ao lado do ID. Também no painel Servidor (aba HUD, Elementos) |
 | `Config.ShowClock` | boolean | `false` | Hora da cidade ao lado do ID; cada jogador escolhe 24h ou 12h em I > Tela. Também no painel Servidor (aba HUD, Elementos) |
-| `Config.ShowPostal` | boolean | `true` | Código do postal mais próximo junto da rua. Também no painel Servidor (aba HUD, Elementos) |
+| `Config.ShowStreets` | boolean | `false` | Rua, cruzamento e bairro no alto da tela, separado da bússola. Também em Peças (HUD, Elementos) |
+| `Config.ShowPostal` | boolean | `false` | Código do postal mais próximo junto da rua. Também no painel Servidor (aba HUD, Elementos) |
 | `Config.PostalFile` | string | `'data/postals/new-postals.json'` | Mapa de postais: `new-postals.json` ou `ocrp-postals.json` (dados do [nearest-postal](https://github.com/DevBlocky/nearest-postal), MIT) |
 | `Config.SpeedLimitSign` | boolean | `true` | Placa com o limite da rua ao lado do minimapa, só no carro; fica vermelha acima do limite. Peça `speedLimitHud` no editor. Também no painel Servidor (aba HUD, Elementos) |
 | `Config.SpeedLimitDefault` | number | `60` | Limite em km/h das ruas fora de `Config.SpeedLimits` (`0` = sem placa nelas) |
@@ -100,8 +101,7 @@ As demais tabelas continuam **exclusivas do `config.lua`** e só mudam com resta
 | `Config.SeatbeltAlarm` | boolean | `true` | `false` desliga o alarme do cinto para todos e esconde a opção do menu dos jogadores. Ligado, cada jogador escolhe em I > Veículo (vem desligado por padrão). Também no painel Servidor (aba Veículo) |
 | `Config.WeaponHud` | boolean | `true` | Mostra a arma equipada abaixo do dinheiro (imagem e nome do ox_inventory, pente / reserva) e esconde a munição nativa do GTA. Peça `weaponHud` no editor de posições |
 | `Config.VehicleEnabled` | boolean | `true` | Liga/desliga a parte de veículo da HUD |
-| `Config.EngineCommand` | boolean | `false` | Liga o comando embutido de motor (`+engine`, tecla G) |
-| `Config.IndicatorKeys` | table | `{ left = 'LEFT', right = 'RIGHT', hazards = 'UP' }` | Teclas da seta esquerda, seta direita e pisca-alerta (só o motorista; aparecem para todos). O jogador troca em Configurações > Teclas > FiveM. `false` desliga, a tabela inteira ou uma tecla |
+| `Config.IndicatorKeys` | table | `{ left = 'LEFT', right = 'RIGHT', hazards = 'BACK' }` | Teclas da seta esquerda, seta direita e pisca-alerta (só o motorista; aparecem para todos). O jogador troca em Configurações > Teclas > FiveM. `false` desliga, a tabela inteira ou uma tecla |
 | `Config.BoatAnchorKey` | string | `'J'` | Solta e recolhe a âncora do barco (motorista, quase parado); com ela solta aparece o selo `marineAnchor`. `false` desliga |
 
 ### 3.2 Estresse
@@ -123,7 +123,7 @@ O visual da HUD é definido por **temas** (menu **I → Aparência**). Um tema v
 
 | Campo | Padrão | Descrição |
 |---|---|---|
-| `Config.PlayerThemeChoice` | `true` | `true` = cada jogador escolhe entre os temas liberados; `false` = todos usam o padrão |
+| `Config.PlayerThemeChoice` | `false` | `true` = cada jogador escolhe entre os temas liberados; `false` = todos usam o padrão |
 | `Config.DefaultTheme` | `0` | Id do tema padrão. O menu grava; `0` é resolvido na primeira migração |
 | `Config.DefaultThemes` (em `shared/config_defaults.lua`) | 12 temas | Temas semeados no primeiro boot (Clássico, Clássico Digital, APEX, ZSX, Caminhão, Cinemático e as 6 paletas da sobrenatural) |
 
@@ -131,17 +131,16 @@ As chaves antigas (`PlayerHudSkin`, `VehicleHudTheme`, `VehicleHudVariant`, `Cla
 
 ### 3.4 Odômetro
 
-O velocímetro exibe um odômetro (aparece na cápsula abaixo da velocidade no tema `sport`; ocultado quando o valor é 0). O HUD **só exibe**, a quilometragem vem de um provedor externo. Há suporte automático embutido:
+O velocímetro exibe um odômetro (aparece na cápsula abaixo da velocidade no tema `sport`; sem leitura fica oculto, e um carro 0 km mostra 000000). O HUD **só exibe**, a quilometragem vem de um provedor externo. Há suporte automático embutido:
 
 | Campo | Valores | Padrão |
 |---|---|---|
 | `Config.Odometer.enabled` | boolean | `true` |
-| `Config.Odometer.provider` | `'auto'` \| `'mri_mechanic'` \| `'jg-vehiclemileage'` \| `'none'` | `'auto'` |
-| `Config.Odometer.interval` | ms entre leituras | `2000` |
+| `Config.Odometer.provider` | `'auto'` \| `'mri_mechanic'` \| `'jg-vehiclemileage'` \| `'mri_Qgarage'` \| `'none'` | `'auto'` |
 
-- `'auto'` detecta o provedor rodando (prioriza `mri_mechanic`, depois `jg-vehiclemileage`) e funciona mesmo se o provedor iniciar depois do HUD.
-- Os provedores retornam **km**; o HUD converte para **milhas** quando `Config.UseMPH = true`.
-- `'none'` desliga a leitura automática, nesse caso qualquer script pode alimentar o odômetro manualmente pelo evento `mri_Qhud:client:setOdometer` (client) ou `TriggerClientEvent('mri_Qhud:client:setOdometer', src, distance)` (server).
+- `'auto'` detecta o provedor rodando (prioriza `mri_mechanic`, depois `jg-vehiclemileage` e por último `mri_Qgarage`) e funciona mesmo se o provedor iniciar depois do HUD.
+- O HUD lê a quilometragem direto do state do veículo (`mileage` no `mri_mechanic` e no `mri_Qgarage`, `vehicleMileage` no `jg-vehiclemileage`) e atualiza na hora em que ele muda. Os provedores gravam **km**; o HUD converte para **milhas** quando `Config.UseMPH = true`.
+- `'none'` desliga a leitura automática, nesse caso qualquer script pode alimentar o odômetro manualmente pelo evento `mri_Qhud:client:setOdometer` (client) ou `TriggerClientEvent('mri_Qhud:client:setOdometer', src, distance)` (server). `0` mostra 000000; `nil` ou `-1` esconde.
 
 ### 3.5 Vitais custom (mana / sanidade)
 
@@ -176,7 +175,9 @@ Config.ServerLogo = {
     src     = "",   -- URL ou arquivo em html/; vazio usa a logo do servidor
     width   = 80,   -- px
     x       = 50,   -- posição horizontal (vw %)
-    y       = 5,    -- posição vertical (vh %)
+    y       = 4,    -- posição vertical (vh %)
+    anim    = "holo", -- none | holo | shine | spin | float | pulse | glow
+    shadow  = "soft", -- none | soft | hard | long
 }
 ```
 
@@ -213,7 +214,7 @@ Config.Positioning = {
 | Ver saldo no banco | `/bank` |
 | Alternar dev mode | `/dev` (admin) |
 
-**Menu** (tecla I), em páginas na lateral: **Tela** (vitais sempre visíveis, minimapa, bússola, modo cinema, formato do relógio e desempenho: Suave, Normal ou Leve, que muda de quanto em quanto tempo a HUD atualiza), **Veículo** (unidade km/h ou MPH, motor/nitro, alertas de combustível, cinto e estol do avião), **Áudio** (sons e avisos), **Gráficos** (color grading + pós-processamento nativo), **Layout** (editor de posições, restaurar posições/configurações, reiniciar a HUD) e **Aparência** (galeria de temas; o admin também cria, edita, libera e escolhe o padrão). Admins veem também **Servidor**, com a config global. Passar o mouse numa opção mostra a explicação no painel da direita, ações destrutivas pedem para segurar o botão e cada página tem "Restaurar esta página".
+**Menu** (tecla I), em páginas na lateral: **Tela** (tamanho, status sempre visíveis, modo cinema e o aviso dele, formato do relógio e desempenho: Suave, Normal ou Leve, que muda de quanto em quanto tempo a HUD atualiza), **Mapa** (minimapa, bússola e localização, cada um mostrado sempre ou só no veículo), **Veículo** (unidade km/h ou MPH, motor/nitro, aviso de combustível baixo e a seta que desliga sozinha depois da curva, como num carro de verdade), **Áudio** (sons da interface, alarmes do cinto e de estol do avião e a alavanca e o relé da seta e do pisca-alerta, gravados de um carro de verdade num pacote de áudio nativo do jogo: fontes e como refazer em `tools/audio`), **Layout** (editor de posições, restaurar posições/configurações, reiniciar a HUD) e **Aparência** (galeria de temas; o admin também cria, edita, libera e escolhe o padrão). Admins veem também a **Administração**: **HUD de todos** (o visual que todo mundo vê, com Editar, trocar por um conjunto pronto, deixar ou não o jogador personalizar e restaurar de fábrica), **Logo**, **Peças** (o que aparece, ordem dos status e o que o jogador pode mover), **Veículo e limites** (HUD do veículo, cinto, unidade, hodômetro e placa de limite), **Ruas** (CEP e nomes) e **Status e clima** (dinheiro, mana e sanidade, estresse, chuva e frio). Essas páginas valem pro servidor todo e só mudam com o botão Salvar pra todos. Passar o mouse numa opção mostra a explicação no painel da direita, ações destrutivas pedem para segurar o botão e cada página tem "Restaurar esta página".
 
 **Painel de config global:** o mesmo painel em três lugares, com o mesmo backend, a página **Servidor** do menu (tecla I), o comando `/adminhud` (modal em tela cheia) e, quando o **mri_Qadmin** está instalado, o plugin **HUD** dentro dele. Nenhum dos três depende do Qadmin exceto o último: a HUD é totalmente autônoma. Admin-only, permissão QBCore `admin`, o nó `mri_Qhud.admin` concedido por grupo do Qadmin, ou ACE `command`. O que for salvo vale para **todos os players** e sobrepõe ajustes locais.
 
@@ -231,9 +232,11 @@ Abas do painel: **Geral** (jogadores escolhem o tema, logomarca e **Resetar HUD 
 
 Cada tema pertence a uma família, e a família define o visual de todas as peças ao mesmo tempo:
 
-- **Clássico**: vitais em ícones de status editáveis (forma, cor, tamanho) ou nas barras finas do **Cinemático**, dinheiro no estilo GTA ou do Cinemático, velocímetro **Padrão**, **Esportivo**, **Digital** (`ring`/`arc`/`linear`) ou um dos painéis **APEX**, **ZSX** e **Caminhão** do [Apex Speedometer](https://github.com/bragancaanderson89-dotcom/Apex-Speedometer) (Felipe Becker, usados com autorização), ou o velocímetro do **Cinemático**; bússola em fita clássica, digital ou cinemática, ou **Radar**: um anel em volta do minimapa com as direções girando, o rumo em graus em cima e o waypoint marcado no próprio anel. A zona, a rua e a distância do waypoint ficam numa peça separada ("Localização" no editor), no topo da tela. O Radar acompanha o minimapa no editor de posições e fica melhor com o minimapa redondo.
+- **Clássico**: vitais em ícones de status editáveis (forma, cor, tamanho) ou nas barras finas do **Cinemático**, dinheiro no estilo GTA ou do Cinemático, velocímetro **Padrão**, **Esportivo**, **Digital** (painel com números de segmento e giro em barras), **Volante de corrida**, **Muscle duplo**, **Tela elétrica**, **Mínimo**, **Cronógrafo**, **LCD retrô**, **JDM**, **Cromado vintage** ou um dos painéis **APEX**, **ZSX** e **Caminhão** do [Apex Speedometer](https://github.com/bragancaanderson89-dotcom/Apex-Speedometer) (Felipe Becker, usados com autorização), ou o velocímetro do **Cinemático**; bússola em fita clássica, digital ou cinemática, ou **Radar**: um anel em volta do minimapa com o norte girando (na aba **Bússola** do menu dá pra mudar o tamanho, a cor do norte, os graus, o waypoint e, no Radar, as marcações, as letras, a cor e a espessura do anel ou tirar o anel; ali também fica se ela aparece, quando e se gira com a câmera), o rumo em graus em cima e o waypoint marcado no próprio anel. A zona, a rua e a distância do waypoint ficam numa peça separada ("Localização" no editor), no topo da tela. O Radar acompanha o minimapa no editor de posições e fica melhor com o minimapa redondo.
 - **Sobrenatural** (bloqueada por enquanto, aparece como "Em breve"): reskin ocultista (Diablo II). Vitais em **orbes / anéis / barras / cristal / cálice** sobre painéis de pedra, em 6 paletas ou cores livres. No carro, um **relicário** (velocidade, giro e marcha em numeral romano), orbes de combustível e motor e o sigilo do cinto. Bússola gravada em pedra.
 - **Cinemático**: barras finas de vida e colete alinhadas ao minimapa, rastro de dano, necessidades com medidor. No carro, velocidade grande com filete de giro e reservas discretas. Bússola de letras finas ou Radar.
+
+No **Padrão** e no **Esportivo**, a aba **Velocímetro** do menu arruma o conjunto: agrupado (turbo e combustível em cima, giro ao lado, as luzes e as setas embaixo dele), em linha ou livre (você arrasta RPM, combustível, turbo, setas e avisos em volta da velocidade direto no "De perto" da aba; vale pra todos quando o admin monta na HUD de todos), ao lado do mapa, no centro ou à direita, tamanho do principal e dos mostradores menores, espessura do anel (fina por padrão, normal, grossa ou extra, em todos os mostradores), e o que aparece (RPM, combustível, turbo, setas, luzes de aviso, odômetro e a velocidade no centro). No editor de posições o velocímetro é um bloco só: move e muda de tamanho inteiro, só pra você ("Arrastar na tela" na aba abre ele). As luzes de aviso ficam no canto embaixo do velocímetro: cinto, farol (verde baixo, azul alto), pisca-alerta (vermelho, piscando com as setas), motor (âmbar com 35% ou menos), freio de mão (vermelho) e reserva (âmbar com 20% ou menos), nos símbolos de painel do padrão ISO; apagadas ficam em cinza.
 
 Todos os velocímetros mostram as setas do carro (no clássico e no digital ficam apagadas no painel quando desligadas). Segue a cor de destaque da suíte.
 
@@ -416,9 +419,7 @@ de spawn. Esconder é imediato; voltar espera ~1 s e confere de novo, para a HUD
 piscar quando um resource devolve a tela e outro já pega em seguida.
 
 Enquanto escondida, somem os **elementos de HUD** (vitais, veículo, bússola,
-dinheiro, etc.) e o **minimapa** nativo. Os **efeitos da aba Gráficos**
-(color grading + efeitos de tela) **continuam valendo**, não fazem parte da HUD,
-são o "look" do player.
+dinheiro, etc.) e o **minimapa** nativo.
 
 ### 7.6 Congelamento no frio (temperatura)
 

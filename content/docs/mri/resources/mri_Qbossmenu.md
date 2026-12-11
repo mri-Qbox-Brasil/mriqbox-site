@@ -107,6 +107,16 @@ Abre por `/paineladmin` ou pela aba "Painel de Grupos" do `mri_Qadmin` (permiss�
 
 Empregos e gangues ficam na mesma página, Organizações: a lista à esquerda filtra por Todos, Jobs ou Gangs e separa por categoria, e o detalhe à direita tem as abas Geral, Cargos, Locais, Baús, Vestiários, Bancadas e Lojas. "Selecionar" marca vários para mover de categoria juntos, e "Editar categorias" cria, renomeia e apaga categorias. A barra de salvar só aparece quando há alteração, e trocar de organização com alteração pendente pede confirmação.
 
+**Baús e bancadas pelos painéis donos.** Com o `mri_Qstashes` e o `mri_Qcrafting` ligados e o painel aberto dentro do mri_Qadmin, as abas Baús e Bancadas mostram em cima os baús e as bancadas daquela organização que estão nos painéis donos, e "Novo baú"/"Nova bancada" abrem esses painéis já num item novo com o acesso da organização. Lá eles ganham objeto, senha, log, pastas, liga/desliga e contam para as metas.
+
+Os baús e bancadas feitos aqui antes continuam funcionando e ganham o botão **Levar pro painel de Baús/Fabricação**:
+
+- **Baú**: vai com nome, lugar, espaços, peso e acesso, e os itens de dentro mudam junto, com a metadata. Se algum item não couber, nada muda.
+- **Bancada**: vai com nome, lugar, acesso e receitas. Bancada com cargo mínimo por receita, licença, metadata no item feito ou animação própria fica aqui, e o aviso diz o que o painel de Fabricação ainda não tem.
+- Precisa do lugar marcado e das mudanças salvas antes.
+
+Sem os painéis donos (ou fora do mri_Qadmin), o jeito antigo de criar continua como antes.
+
 Com o `mri_Qstashes` ligado, os baús das organizações também aparecem no painel de Baús dele (lista e mapa, em "De outros scripts"), com o botão para voltar a este painel. Eles continuam sendo editados aqui.
 
 Do mesmo jeito, com o `mri_Qcrafting` ligado, as bancadas de fabricação das organizações (as lojas não) aparecem no painel de Bancadas dele, com o grupo que pode usar (nenhum, se for pública) e quantas receitas têm. Elas continuam sendo editadas aqui.
