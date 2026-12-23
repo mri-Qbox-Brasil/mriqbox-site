@@ -4,7 +4,6 @@ import type { Metadata } from "next"
 import { Zap, Shield, Code, ArrowRight, Download } from "lucide-react"
 import { Github } from "@/components/icons/github"
 import { MriBotPromo } from "@/components/mri-bot-promo"
-import parceiros from "@/config/parceiros"
 import statsHistory from "@/data/stats-history.json"
 import { getArtifactsDb } from "@/lib/artifacts-db"
 import { getDiscordMemberCount, getTeamMembers } from "@/lib/community"
@@ -14,7 +13,6 @@ import { pageMetadata } from "@/lib/page-metadata"
 import { faqPage, jsonLd } from "@/lib/schema"
 import { homeDictionary, type FeedbackId, type FeedbackRole, type HomeDictionary } from "./content"
 import { DiscordCount, LiveInstallerMockup, TeamBadgeAvatars, TeamGrid } from "./live-sections"
-import { ParceiroCarousel } from "./ParceiroCarousel"
 import PlayersChart from "./PlayersChart"
 
 // Twitter keeps the main title with its own description, so it is set apart from Open Graph.
@@ -160,14 +158,6 @@ export async function HomePage({ locale }: { locale: Locale }) {
       </section>
 
       <MriBotPromo t={t.mriBot} />
-
-      <section className="w-full flex flex-col items-center justify-center py-10 gap-8 border-b border-white/5 overflow-hidden">
-        <div className="flex flex-col items-center gap-3 mb-6 px-6 text-center">
-          <h2 className="text-3xl font-bold text-white tracking-tight">{t.partners.title}</h2>
-          <p className="text-[15px] text-white/40 max-w-md">{t.partners.subtitle}</p>
-        </div>
-        <ParceiroCarousel parceiros={parceiros} />
-      </section>
 
       <section id="team" className="w-full max-w-[1440px] mx-auto px-6 md:px-12 py-[96px] flex flex-col items-center justify-center border-b border-white/5">
         <div className="mb-12 flex max-w-2xl flex-col items-center text-center">

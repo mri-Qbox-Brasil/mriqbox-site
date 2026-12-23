@@ -102,10 +102,6 @@ export const es: HomeDictionary = {
     },
     cta: "Empezar gratis",
   },
-  partners: {
-    title: "Nuestros aliados",
-    subtitle: "Tecnologías, comunidades y proyectos que apoyan y confían en MRI Qbox.",
-  },
   team: {
     eyebrow: "Las personas detrás del código",
     title: ["Código abierto.", "Hecho por personas."],

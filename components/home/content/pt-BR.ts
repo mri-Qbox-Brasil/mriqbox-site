@@ -100,10 +100,6 @@ export const ptBR = {
     },
     cta: "Começar grátis",
   },
-  partners: {
-    title: "Nossos Parceiros",
-    subtitle: "Tecnologias, comunidades e projetos que apoiam e confiam na MRI Qbox.",
-  },
   team: {
     eyebrow: "As pessoas por trás do código",
     title: ["Código aberto.", "Construído por pessoas."],
