@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-27T02:57:40.268Z",
+ "updatedAt": "2026-12-27T09:40:22.529Z",
  "resources": [
   "mri_Qadmin",
   "mri_Qairbags",
@@ -100,47 +100,38 @@
  ],
  "servers": [
   {
+   "id": "zjjdp85",
+   "name": "True Blood",
+   "logo": "https://frontend.cfx-services.net/api/servers/icon/zjjdp85/-1948282287.png",
+   "locale": "pt-br",
+   "players": 22,
+   "maxPlayers": 89,
+   "avgPlayers": 42
+  },
+  {
    "id": "pgg3v57",
    "name": "Vida Carioca Roleplay",
    "logo": "https://frontend.cfx-services.net/api/servers/icon/pgg3v57/-1617599944.png",
    "locale": "pt-BR",
-   "players": 171,
+   "players": 15,
    "maxPlayers": 189,
-   "avgPlayers": 88
+   "avgPlayers": 86
   },
   {
    "id": "a4x8lve",
    "name": "Scc Season 07",
    "logo": null,
    "locale": "pt-BR",
-   "players": 106,
+   "players": 13,
    "maxPlayers": 112,
    "avgPlayers": 59
-  },
-  {
-   "id": "ameby5",
-   "name": "Bloodlines RP",
-   "logo": "https://frontend.cfx-services.net/api/servers/icon/ameby5/1057030550.png",
-   "locale": "pt-BR",
-   "players": 87,
-   "maxPlayers": 140,
-   "avgPlayers": 32
-  },
-  {
-   "id": "zjjdp85",
-   "name": "True Blood",
-   "logo": "https://frontend.cfx-services.net/api/servers/icon/zjjdp85/-1948282287.png",
-   "locale": "pt-br",
-   "players": 86,
-   "maxPlayers": 86,
-   "avgPlayers": 40
   },
   {
    "id": "zjj7y7d",
    "name": "São Paulo Capital",
    "logo": "https://frontend.cfx-services.net/api/servers/icon/zjj7y7d/1072631675.png",
    "locale": "pt-BR",
-   "players": 82,
+   "players": 7,
    "maxPlayers": 82,
    "avgPlayers": 39
   },
@@ -149,153 +140,63 @@
    "name": "Classic RP",
    "logo": "https://frontend.cfx-services.net/api/servers/icon/e66958d/494755655.png",
    "locale": "pt-BR",
-   "players": 60,
+   "players": 5,
    "maxPlayers": 76,
-   "avgPlayers": 31
-  },
-  {
-   "id": "qqq9yx9",
-   "name": "Vesuvius Los Santos by Night",
-   "logo": null,
-   "locale": "pt-BR",
-   "players": 59,
-   "maxPlayers": 60,
-   "avgPlayers": 26
-  },
-  {
-   "id": "aeyjvk",
-   "name": "ORIGINZ #SOBREVIVÊNCIA ZUMBI #APOCALIPSE",
-   "logo": "https://frontend.cfx-services.net/api/servers/icon/aeyjvk/517249784.png",
-   "locale": "pt-br",
-   "players": 17,
-   "maxPlayers": 23,
-   "avgPlayers": 12
-  },
-  {
-   "id": "kq3m3ar",
-   "name": "Vila Maria Roleplay",
-   "logo": null,
-   "locale": "pt-BR",
-   "players": 12,
-   "maxPlayers": 13,
-   "avgPlayers": 7
-  },
-  {
-   "id": "e6em8bd",
-   "name": "BELO HORIZONTE ⌠ MINAS GERAIS⌡",
-   "logo": "https://frontend.cfx-services.net/api/servers/icon/e6em8bd/-968540773.png",
-   "locale": "pt-BR",
-   "players": 11,
-   "maxPlayers": 11,
-   "avgPlayers": 2
-  },
-  {
-   "id": "xlazlem",
-   "name": "Showtime Roleplay",
-   "logo": null,
-   "locale": "en-US",
-   "players": 10,
-   "maxPlayers": 10,
-   "avgPlayers": 3
-  },
-  {
-   "id": "7bbpd5v",
-   "name": "Racing Roleplay",
-   "logo": "https://frontend.cfx-services.net/api/servers/icon/7bbpd5v/-1782988813.png",
-   "locale": "pt-BR",
-   "players": 7,
-   "maxPlayers": 13,
-   "avgPlayers": 5
-  },
-  {
-   "id": "xmea45",
-   "name": "Kentucky Projects RP",
-   "logo": "https://frontend.cfx-services.net/api/servers/icon/xmea45/226950087.png",
-   "locale": "en-US",
-   "players": 7,
-   "maxPlayers": 8,
-   "avgPlayers": 2
-  },
-  {
-   "id": "5gvqmr",
-   "name": "STREET ★ SÃO PAULO ★ INAUGURADA 18.12",
-   "logo": "https://frontend.cfx-services.net/api/servers/icon/5gvqmr/-515436878.png",
-   "locale": "pt-BR",
-   "players": 6,
-   "maxPlayers": 7,
-   "avgPlayers": 3
-  },
-  {
-   "id": "y9d9l3y",
-   "name": "Velocity Vida Veloz",
-   "logo": null,
-   "locale": "pt-BR",
-   "players": 6,
-   "maxPlayers": 13,
-   "avgPlayers": 2
-  },
-  {
-   "id": "5oary6r",
-   "name": "Realidade Carioca Roleplay",
-   "logo": null,
-   "locale": "pt-BR",
-   "players": 5,
-   "maxPlayers": 12,
-   "avgPlayers": 5
-  },
-  {
-   "id": "m44y5g9",
-   "name": "THE CLOSED",
-   "logo": "https://frontend.cfx-services.net/api/servers/icon/m44y5g9/1262387957.png",
-   "locale": "pt-BR",
-   "players": 5,
-   "maxPlayers": 20,
-   "avgPlayers": 5
-  },
-  {
-   "id": "pm9mja",
-   "name": "IMAGINE RP",
-   "logo": "https://frontend.cfx-services.net/api/servers/icon/pm9mja/-1956073361.png",
-   "locale": "pt-BR",
-   "players": 5,
-   "maxPlayers": 6,
-   "avgPlayers": 2
-  },
-  {
-   "id": "5oapeoa",
-   "name": "CIDADE ZK Roleplay Brasil",
-   "logo": null,
-   "locale": "pt-BR",
-   "players": 3,
-   "maxPlayers": 7,
-   "avgPlayers": 2
+   "avgPlayers": 35
   },
   {
    "id": "qqvqmzz",
    "name": "VETA ROLEPLAY S2",
    "logo": null,
    "locale": "bg-BG",
-   "players": 2,
+   "players": 5,
    "maxPlayers": 31,
    "avgPlayers": 11
   },
   {
-   "id": "3mlj58",
-   "name": "MIGRANTES ROLEPLAY",
-   "logo": "https://frontend.cfx-services.net/api/servers/icon/3mlj58/-1136454914.png",
-   "locale": "es-US",
-   "players": 2,
-   "maxPlayers": 6,
-   "avgPlayers": 2
+   "id": "aeyjvk",
+   "name": "ORIGINZ #SOBREVIVÊNCIA ZUMBI #APOCALIPSE",
+   "logo": "https://frontend.cfx-services.net/api/servers/icon/aeyjvk/517249784.png",
+   "locale": "pt-br",
+   "players": 4,
+   "maxPlayers": 23,
+   "avgPlayers": 12
   },
   {
-   "id": "qqvj96p",
-   "name": "WORLD ROLEPLAY",
+   "id": "qqq9yx9",
+   "name": "Vesuvius Los Santos by Night",
    "logo": null,
-   "locale": "pt-PT",
+   "locale": "pt-BR",
+   "players": 3,
+   "maxPlayers": 62,
+   "avgPlayers": 29
+  },
+  {
+   "id": "kq3m3ar",
+   "name": "Vila Maria Roleplay",
+   "logo": null,
+   "locale": "pt-BR",
+   "players": 2,
+   "maxPlayers": 13,
+   "avgPlayers": 7
+  },
+  {
+   "id": "7bbpd5v",
+   "name": "Racing Roleplay",
+   "logo": "https://frontend.cfx-services.net/api/servers/icon/7bbpd5v/-1782988813.png",
+   "locale": "pt-BR",
+   "players": 2,
+   "maxPlayers": 12,
+   "avgPlayers": 5
+  },
+  {
+   "id": "rmmdyj7",
+   "name": "AFTERMATH RP",
+   "logo": null,
+   "locale": "en-ZA",
    "players": 2,
    "maxPlayers": 8,
-   "avgPlayers": 2
+   "avgPlayers": 3
   },
   {
    "id": "4gg4pk9",
@@ -316,22 +217,22 @@
    "avgPlayers": 1
   },
   {
-   "id": "rmme6y8",
-   "name": "DISTRITO PAULISTA",
-   "logo": "https://frontend.cfx-services.net/api/servers/icon/rmme6y8/-943564966.png",
+   "id": "5oary6r",
+   "name": "Realidade Carioca Roleplay",
+   "logo": null,
    "locale": "pt-BR",
-   "players": 2,
-   "maxPlayers": 3,
-   "avgPlayers": 0
+   "players": 1,
+   "maxPlayers": 12,
+   "avgPlayers": 5
   },
   {
-   "id": "y99346m",
-   "name": "Astralis RP",
-   "logo": "https://frontend.cfx-services.net/api/servers/icon/y99346m/-414836923.png",
-   "locale": "root-AQ",
+   "id": "qqvj96p",
+   "name": "WORLD ROLEPLAY",
+   "logo": null,
+   "locale": "pt-PT",
    "players": 1,
-   "maxPlayers": 1,
-   "avgPlayers": 1
+   "maxPlayers": 8,
+   "avgPlayers": 2
   },
   {
    "id": "avdj45",
@@ -345,15 +246,6 @@
   {
    "id": "vqjlv3x",
    "name": "avenida brasil dev",
-   "logo": null,
-   "locale": "pt-BR",
-   "players": 1,
-   "maxPlayers": 1,
-   "avgPlayers": 1
-  },
-  {
-   "id": "7b3l9pd",
-   "name": "BAD BOYS 2 .0",
    "logo": null,
    "locale": "pt-BR",
    "players": 1,
@@ -388,17 +280,8 @@
    "avgPlayers": 1
   },
   {
-   "id": "8eeaqd3",
-   "name": "Burnout Automotiva RP",
-   "logo": null,
-   "locale": "pt-BR",
-   "players": 1,
-   "maxPlayers": 3,
-   "avgPlayers": 1
-  },
-  {
-   "id": "lemlvv7",
-   "name": "CHG",
+   "id": "7b3mk3a",
+   "name": "Cidade Nuvem",
    "logo": null,
    "locale": "pt-BR",
    "players": 1,
@@ -424,8 +307,35 @@
    "avgPlayers": 1
   },
   {
+   "id": "myl8r9",
+   "name": "EAGLE RP4.0-角色扮演",
+   "logo": "https://frontend.cfx-services.net/api/servers/icon/myl8r9/120000092.png",
+   "locale": "zh-CN",
+   "players": 1,
+   "maxPlayers": 11,
+   "avgPlayers": 1
+  },
+  {
+   "id": "kq3v9xv",
+   "name": "ECLYPSIA WL V2",
+   "logo": null,
+   "locale": "fr-FR",
+   "players": 1,
+   "maxPlayers": 5,
+   "avgPlayers": 1
+  },
+  {
    "id": "oa6m56r",
    "name": "gotham",
+   "logo": null,
+   "locale": "pt-BR",
+   "players": 1,
+   "maxPlayers": 1,
+   "avgPlayers": 1
+  },
+  {
+   "id": "5oalgx7",
+   "name": "Hari Deverlopment",
    "logo": null,
    "locale": "pt-BR",
    "players": 1,
@@ -442,17 +352,8 @@
    "avgPlayers": 1
   },
   {
-   "id": "bdxxv8l",
-   "name": "Legado Paulista",
-   "logo": "https://frontend.cfx-services.net/api/servers/icon/bdxxv8l/-14454461.png",
-   "locale": "pt-BR",
-   "players": 1,
-   "maxPlayers": 1,
-   "avgPlayers": 1
-  },
-  {
-   "id": "j48byjp",
-   "name": "London City",
+   "id": "zjvp535",
+   "name": "LK Customs",
    "logo": null,
    "locale": "pt-BR",
    "players": 1,
@@ -478,7 +379,7 @@
    "avgPlayers": 1
   },
   {
-   "id": "a87ey9",
+   "id": "7p93rr",
    "name": "Missing server data (must be configured in Portal)",
    "logo": null,
    "locale": "root-AQ",
@@ -496,6 +397,15 @@
    "avgPlayers": 1
   },
   {
+   "id": "r4mxkp",
+   "name": "mri_Qbox Republica",
+   "logo": null,
+   "locale": "pt-BR",
+   "players": 1,
+   "maxPlayers": 1,
+   "avgPlayers": 1
+  },
+  {
    "id": "d7p38y",
    "name": "nacao teste",
    "logo": null,
@@ -505,10 +415,10 @@
    "avgPlayers": 1
   },
   {
-   "id": "gaavazm",
-   "name": "NEBULOSA ROLEPLAY",
-   "logo": "https://frontend.cfx-services.net/api/servers/icon/gaavazm/-1727145360.png",
-   "locale": "pt-BR",
+   "id": "bd9vje8",
+   "name": "Neverland RP",
+   "logo": null,
+   "locale": "pt-PT",
    "players": 1,
    "maxPlayers": 1,
    "avgPlayers": 1
@@ -519,12 +429,12 @@
    "logo": null,
    "locale": "pt-BR",
    "players": 1,
-   "maxPlayers": 2,
+   "maxPlayers": 1,
    "avgPlayers": 1
   },
   {
-   "id": "y99vam9",
-   "name": "oNext Development",
+   "id": "6egko8",
+   "name": "Nova Esperança Roleplay",
    "logo": null,
    "locale": "pt-BR",
    "players": 1,
@@ -532,8 +442,17 @@
    "avgPlayers": 1
   },
   {
-   "id": "r4jkp7",
-   "name": "OTTERMESH ESTÚDIO",
+   "id": "vvpaxr",
+   "name": "ONDAS ROLEPLAY",
+   "logo": null,
+   "locale": "pt-BR",
+   "players": 1,
+   "maxPlayers": 1,
+   "avgPlayers": 1
+  },
+  {
+   "id": "4k57kq",
+   "name": "OutbreakZ",
    "logo": null,
    "locale": "pt-BR",
    "players": 1,
@@ -559,8 +478,8 @@
    "avgPlayers": 1
   },
   {
-   "id": "y9v7qqk",
-   "name": "Senna Store",
+   "id": "8ekaaz4",
+   "name": "Sacomã Rp",
    "logo": null,
    "locale": "pt-BR",
    "players": 1,
@@ -568,12 +487,12 @@
    "avgPlayers": 1
   },
   {
-   "id": "7q5gle",
-   "name": "Slowners City",
+   "id": "7b35o8r",
+   "name": "Subverso Roleplay",
    "logo": null,
    "locale": "pt-BR",
    "players": 1,
-   "maxPlayers": 3,
+   "maxPlayers": 2,
    "avgPlayers": 1
   },
   {
@@ -595,24 +514,6 @@
    "avgPlayers": 1
   },
   {
-   "id": "oaaypkj",
-   "name": "TESTERP",
-   "logo": null,
-   "locale": "pt-BR",
-   "players": 1,
-   "maxPlayers": 1,
-   "avgPlayers": 1
-  },
-  {
-   "id": "98z9zdb",
-   "name": "Tropical Roleplay",
-   "logo": null,
-   "locale": "pt-BR",
-   "players": 1,
-   "maxPlayers": 1,
-   "avgPlayers": 1
-  },
-  {
    "id": "bpax58",
    "name": "VELOZES RP▬▬▬▬↭🡺FAC'S LIVRES🡸↭▬▬",
    "logo": null,
@@ -631,8 +532,8 @@
    "avgPlayers": 1
   },
   {
-   "id": "8ekx874",
-   "name": "Vida Paulista",
+   "id": "5oaveor",
+   "name": "VLM Store",
    "logo": null,
    "locale": "pt-BR",
    "players": 1,
@@ -640,17 +541,44 @@
    "avgPlayers": 1
   },
   {
-   "id": "8emv6vv",
-   "name": "West County",
+   "id": "988jogk",
+   "name": "5StarDev",
+   "logo": null,
+   "locale": "fr-FR",
+   "players": 1,
+   "maxPlayers": 1,
+   "avgPlayers": 0
+  },
+  {
+   "id": "j4rzq4l",
+   "name": "ABELRP",
    "logo": null,
    "locale": "pt-BR",
    "players": 1,
    "maxPlayers": 1,
-   "avgPlayers": 1
+   "avgPlayers": 0
   },
   {
-   "id": "98zy8ga",
-   "name": "Crenshaw",
+   "id": "kb8xv6",
+   "name": "Missing server data (must be configured in Portal)",
+   "logo": null,
+   "locale": "root-AQ",
+   "players": 1,
+   "maxPlayers": 2,
+   "avgPlayers": 0
+  },
+  {
+   "id": "amk7l3",
+   "name": "Missing server data (must be configured in Portal)",
+   "logo": null,
+   "locale": "root-AQ",
+   "players": 1,
+   "maxPlayers": 1,
+   "avgPlayers": 0
+  },
+  {
+   "id": "zr74e4",
+   "name": "NovamBurgo",
    "logo": null,
    "locale": "pt-BR",
    "players": 1,
@@ -658,9 +586,9 @@
    "avgPlayers": 0
   },
   {
-   "id": "zzexjp",
-   "name": "NP CITY",
-   "logo": null,
+   "id": "leejp54",
+   "name": "SΛNGUE DΩS DEUSES",
+   "logo": "https://frontend.cfx-services.net/api/servers/icon/leejp54/308989967.png",
    "locale": "pt-BR",
    "players": 1,
    "maxPlayers": 1,
@@ -676,17 +604,8 @@
    "avgPlayers": 0
   },
   {
-   "id": "5oogbad",
-   "name": "Test Server",
-   "logo": null,
-   "locale": "pt-BR",
-   "players": 1,
-   "maxPlayers": 1,
-   "avgPlayers": 0
-  },
-  {
-   "id": "5oaveor",
-   "name": "VLM Store",
+   "id": "oa6mm6y",
+   "name": "Westside",
    "logo": null,
    "locale": "pt-BR",
    "players": 1,
@@ -712,13 +631,94 @@
    "avgPlayers": 0
   },
   {
-   "id": "rmmdyj7",
-   "name": "AFTERMATH RP",
-   "logo": null,
-   "locale": "en-ZA",
+   "id": "ameby5",
+   "name": "Bloodlines RP",
+   "logo": "https://frontend.cfx-services.net/api/servers/icon/ameby5/1057030550.png",
+   "locale": "pt-BR",
    "players": 0,
-   "maxPlayers": 8,
+   "maxPlayers": 96,
+   "avgPlayers": 28
+  },
+  {
+   "id": "xlazlem",
+   "name": "Showtime Roleplay",
+   "logo": null,
+   "locale": "en-US",
+   "players": 0,
+   "maxPlayers": 10,
+   "avgPlayers": 4
+  },
+  {
+   "id": "m44y5g9",
+   "name": "THE CLOSED",
+   "logo": "https://frontend.cfx-services.net/api/servers/icon/m44y5g9/1262387957.png",
+   "locale": "pt-BR",
+   "players": 0,
+   "maxPlayers": 20,
+   "avgPlayers": 4
+  },
+  {
+   "id": "e6em8bd",
+   "name": "BELO HORIZONTE ⌠ MINAS GERAIS⌡",
+   "logo": "https://frontend.cfx-services.net/api/servers/icon/e6em8bd/-968540773.png",
+   "locale": "pt-BR",
+   "players": 0,
+   "maxPlayers": 11,
    "avgPlayers": 3
+  },
+  {
+   "id": "5oapeoa",
+   "name": "CIDADE ZK Roleplay Brasil",
+   "logo": null,
+   "locale": "pt-BR",
+   "players": 0,
+   "maxPlayers": 7,
+   "avgPlayers": 3
+  },
+  {
+   "id": "xmea45",
+   "name": "Kentucky Projects RP",
+   "logo": "https://frontend.cfx-services.net/api/servers/icon/xmea45/226950087.png",
+   "locale": "en-US",
+   "players": 0,
+   "maxPlayers": 9,
+   "avgPlayers": 3
+  },
+  {
+   "id": "pm9mja",
+   "name": "IMAGINE RP",
+   "logo": "https://frontend.cfx-services.net/api/servers/icon/pm9mja/-1956073361.png",
+   "locale": "pt-BR",
+   "players": 0,
+   "maxPlayers": 6,
+   "avgPlayers": 2
+  },
+  {
+   "id": "3mlj58",
+   "name": "MIGRANTES ROLEPLAY",
+   "logo": "https://frontend.cfx-services.net/api/servers/icon/3mlj58/-1136454914.png",
+   "locale": "es-US",
+   "players": 0,
+   "maxPlayers": 4,
+   "avgPlayers": 2
+  },
+  {
+   "id": "5gvqmr",
+   "name": "STREET ★ SÃO PAULO ★ INAUGURADA 18.12",
+   "logo": "https://frontend.cfx-services.net/api/servers/icon/5gvqmr/-515436878.png",
+   "locale": "pt-BR",
+   "players": 0,
+   "maxPlayers": 6,
+   "avgPlayers": 2
+  },
+  {
+   "id": "y9d9l3y",
+   "name": "Velocity Vida Veloz",
+   "logo": null,
+   "locale": "pt-BR",
+   "players": 0,
+   "maxPlayers": 13,
+   "avgPlayers": 2
   },
   {
    "id": "rmm8zq7",
@@ -730,21 +730,48 @@
    "avgPlayers": 1
   },
   {
-   "id": "7b3mk7e",
-   "name": "Borderland",
+   "id": "8eeaqd3",
+   "name": "Burnout Automotiva RP",
    "logo": null,
    "locale": "pt-BR",
    "players": 0,
-   "maxPlayers": 5,
+   "maxPlayers": 2,
    "avgPlayers": 1
   },
   {
-   "id": "kq3v9xv",
-   "name": "ECLYPSIA WL V2",
+   "id": "lemlvv7",
+   "name": "CHG",
    "logo": null,
-   "locale": "fr-FR",
+   "locale": "pt-BR",
    "players": 0,
-   "maxPlayers": 5,
+   "maxPlayers": 1,
+   "avgPlayers": 1
+  },
+  {
+   "id": "m4q75pq",
+   "name": "Chicago Community",
+   "logo": null,
+   "locale": "pt-BR",
+   "players": 0,
+   "maxPlayers": 1,
+   "avgPlayers": 1
+  },
+  {
+   "id": "y9db7z5",
+   "name": "cidade nova test",
+   "logo": null,
+   "locale": "pt-BR",
+   "players": 0,
+   "maxPlayers": 2,
+   "avgPlayers": 1
+  },
+  {
+   "id": "rmme6y8",
+   "name": "DISTRITO PAULISTA",
+   "logo": "https://frontend.cfx-services.net/api/servers/icon/rmme6y8/-943564966.png",
+   "locale": "pt-BR",
+   "players": 0,
+   "maxPlayers": 3,
    "avgPlayers": 1
   },
   {
@@ -766,27 +793,9 @@
    "avgPlayers": 1
   },
   {
-   "id": "qqay4l9",
-   "name": "Gene X",
-   "logo": "https://frontend.cfx-services.net/api/servers/icon/qqay4l9/-1979564841.png",
-   "locale": "pt-BR",
-   "players": 0,
-   "maxPlayers": 1,
-   "avgPlayers": 1
-  },
-  {
-   "id": "jde3y4",
-   "name": "Lapa Roleplay Develop",
-   "logo": null,
-   "locale": "pt-BR",
-   "players": 0,
-   "maxPlayers": 2,
-   "avgPlayers": 1
-  },
-  {
-   "id": "zjvp535",
-   "name": "LK Customs",
-   "logo": null,
+   "id": "bdxxv8l",
+   "name": "Legado Paulista",
+   "logo": "https://frontend.cfx-services.net/api/servers/icon/bdxxv8l/-14454461.png",
    "locale": "pt-BR",
    "players": 0,
    "maxPlayers": 1,
@@ -811,25 +820,7 @@
    "avgPlayers": 1
   },
   {
-   "id": "pgx6lr5",
-   "name": "MESH CITY",
-   "logo": null,
-   "locale": "pt-BR",
-   "players": 0,
-   "maxPlayers": 1,
-   "avgPlayers": 1
-  },
-  {
    "id": "yodql9",
-   "name": "Missing server data (must be configured in Portal)",
-   "logo": null,
-   "locale": "root-AQ",
-   "players": 0,
-   "maxPlayers": 1,
-   "avgPlayers": 1
-  },
-  {
-   "id": "lk57lo",
    "name": "Missing server data (must be configured in Portal)",
    "logo": null,
    "locale": "root-AQ",
@@ -844,33 +835,6 @@
    "locale": "en-US",
    "players": 0,
    "maxPlayers": 3,
-   "avgPlayers": 1
-  },
-  {
-   "id": "vvpaxr",
-   "name": "ONDAS ROLEPLAY",
-   "logo": null,
-   "locale": "pt-BR",
-   "players": 0,
-   "maxPlayers": 1,
-   "avgPlayers": 1
-  },
-  {
-   "id": "4k57kq",
-   "name": "OutbreakZ",
-   "logo": null,
-   "locale": "pt-BR",
-   "players": 0,
-   "maxPlayers": 1,
-   "avgPlayers": 1
-  },
-  {
-   "id": "vq359lk",
-   "name": "Periferia Paulista",
-   "logo": null,
-   "locale": "pt-BR",
-   "players": 0,
-   "maxPlayers": 1,
    "avgPlayers": 1
   },
   {
@@ -892,6 +856,24 @@
    "avgPlayers": 1
   },
   {
+   "id": "7q5gle",
+   "name": "Slowners City",
+   "logo": null,
+   "locale": "pt-BR",
+   "players": 0,
+   "maxPlayers": 3,
+   "avgPlayers": 1
+  },
+  {
+   "id": "oaaypkj",
+   "name": "TESTERP",
+   "logo": null,
+   "locale": "pt-BR",
+   "players": 0,
+   "maxPlayers": 1,
+   "avgPlayers": 1
+  },
+  {
    "id": "y38xp9",
    "name": "UNDERWORLDS",
    "logo": null,
@@ -906,7 +888,16 @@
    "logo": null,
    "locale": "pt-BR",
    "players": 0,
-   "maxPlayers": 3,
+   "maxPlayers": 2,
+   "avgPlayers": 1
+  },
+  {
+   "id": "8ekx874",
+   "name": "Vida Paulista",
+   "logo": null,
+   "locale": "pt-BR",
+   "players": 0,
+   "maxPlayers": 2,
    "avgPlayers": 1
   },
   {
@@ -919,8 +910,8 @@
    "avgPlayers": 1
   },
   {
-   "id": "oa6mm6y",
-   "name": "Westside",
+   "id": "8emv6vv",
+   "name": "West County",
    "logo": null,
    "locale": "pt-BR",
    "players": 0,
@@ -934,15 +925,6 @@
    "locale": "en-US",
    "players": 0,
    "maxPlayers": 0,
-   "avgPlayers": 0
-  },
-  {
-   "id": "988jogk",
-   "name": "5StarDev",
-   "logo": null,
-   "locale": "fr-FR",
-   "players": 0,
-   "maxPlayers": 1,
    "avgPlayers": 0
   },
   {
@@ -1045,12 +1027,21 @@
    "avgPlayers": 0
   },
   {
+   "id": "7b3l9pd",
+   "name": "BAD BOYS 2 .0",
+   "logo": null,
+   "locale": "pt-BR",
+   "players": 0,
+   "maxPlayers": 0,
+   "avgPlayers": 0
+  },
+  {
    "id": "4ga96bq",
    "name": "base teste",
    "logo": null,
    "locale": "pt-BR",
    "players": 0,
-   "maxPlayers": 1,
+   "maxPlayers": 0,
    "avgPlayers": 0
   },
   {
@@ -1059,7 +1050,7 @@
    "logo": null,
    "locale": "pt-BR",
    "players": 0,
-   "maxPlayers": 1,
+   "maxPlayers": 0,
    "avgPlayers": 0
   },
   {
@@ -1076,6 +1067,24 @@
    "name": "BlackSiteZ RP",
    "logo": "https://frontend.cfx-services.net/api/servers/icon/988v4qe/-2009245689.png",
    "locale": "es-CL",
+   "players": 0,
+   "maxPlayers": 1,
+   "avgPlayers": 0
+  },
+  {
+   "id": "7b3mk7e",
+   "name": "Borderland",
+   "logo": null,
+   "locale": "pt-BR",
+   "players": 0,
+   "maxPlayers": 3,
+   "avgPlayers": 0
+  },
+  {
+   "id": "3ya4qyr",
+   "name": "Borderland Dev Teste",
+   "logo": null,
+   "locale": "pt-BR",
    "players": 0,
    "maxPlayers": 1,
    "avgPlayers": 0
@@ -1189,21 +1198,21 @@
    "avgPlayers": 0
   },
   {
-   "id": "y995ljm",
-   "name": "Color Bind",
-   "logo": null,
-   "locale": "pt-BR",
-   "players": 0,
-   "maxPlayers": 0,
-   "avgPlayers": 0
-  },
-  {
    "id": "ma7al9",
    "name": "Continental",
    "logo": "https://frontend.cfx-services.net/api/servers/icon/ma7al9/-581892557.png",
    "locale": "pt-BR",
    "players": 0,
    "maxPlayers": 0,
+   "avgPlayers": 0
+  },
+  {
+   "id": "98zy8ga",
+   "name": "Crenshaw",
+   "logo": null,
+   "locale": "pt-BR",
+   "players": 0,
+   "maxPlayers": 2,
    "avgPlayers": 0
   },
   {
@@ -1252,24 +1261,6 @@
    "avgPlayers": 0
   },
   {
-   "id": "myl8r9",
-   "name": "EAGLE RP4.0-角色扮演",
-   "logo": "https://frontend.cfx-services.net/api/servers/icon/myl8r9/120000092.png",
-   "locale": "zh-CN",
-   "players": 0,
-   "maxPlayers": 1,
-   "avgPlayers": 0
-  },
-  {
-   "id": "eby9la",
-   "name": "Elemental Portugal",
-   "logo": "https://frontend.cfx-services.net/api/servers/icon/eby9la/1767864112.png",
-   "locale": "pt-PT",
-   "players": 0,
-   "maxPlayers": 1,
-   "avgPlayers": 0
-  },
-  {
    "id": "xllprpe",
    "name": "Elysium Roleplay",
    "logo": null,
@@ -1284,7 +1275,7 @@
    "logo": null,
    "locale": "en-GB",
    "players": 0,
-   "maxPlayers": 0,
+   "maxPlayers": 1,
    "avgPlayers": 0
   },
   {
@@ -1306,8 +1297,8 @@
    "avgPlayers": 0
   },
   {
-   "id": "xllqzr5",
-   "name": "Game Sense",
+   "id": "yo79j5",
+   "name": "GB CINEMATICS",
    "logo": null,
    "locale": "pt-BR",
    "players": 0,
@@ -1315,12 +1306,12 @@
    "avgPlayers": 0
   },
   {
-   "id": "yo79j5",
-   "name": "GB CINEMATICS",
-   "logo": null,
+   "id": "qqay4l9",
+   "name": "Gene X",
+   "logo": "https://frontend.cfx-services.net/api/servers/icon/qqay4l9/-1979564841.png",
    "locale": "pt-BR",
    "players": 0,
-   "maxPlayers": 0,
+   "maxPlayers": 1,
    "avgPlayers": 0
   },
   {
@@ -1338,7 +1329,7 @@
    "logo": null,
    "locale": "pt-BR",
    "players": 0,
-   "maxPlayers": 0,
+   "maxPlayers": 1,
    "avgPlayers": 0
   },
   {
@@ -1374,7 +1365,7 @@
    "logo": null,
    "locale": "pt-BR",
    "players": 0,
-   "maxPlayers": 0,
+   "maxPlayers": 1,
    "avgPlayers": 0
   },
   {
@@ -1387,10 +1378,28 @@
    "avgPlayers": 0
   },
   {
+   "id": "jde3y4",
+   "name": "Lapa Roleplay Develop",
+   "logo": null,
+   "locale": "pt-BR",
+   "players": 0,
+   "maxPlayers": 2,
+   "avgPlayers": 0
+  },
+  {
    "id": "7q7jda",
    "name": "Last Tale",
    "logo": "https://frontend.cfx-services.net/api/servers/icon/7q7jda/142582201.png",
    "locale": "pt-PT",
+   "players": 0,
+   "maxPlayers": 0,
+   "avgPlayers": 0
+  },
+  {
+   "id": "a4x43x3",
+   "name": "Leak Rp",
+   "logo": null,
+   "locale": "pt-BR",
    "players": 0,
    "maxPlayers": 0,
    "avgPlayers": 0
@@ -1446,7 +1455,7 @@
    "logo": null,
    "locale": "fi-FI",
    "players": 0,
-   "maxPlayers": 2,
+   "maxPlayers": 1,
    "avgPlayers": 0
   },
   {
@@ -1495,7 +1504,16 @@
    "avgPlayers": 0
   },
   {
-   "id": "kb8xv6",
+   "id": "xyyepm",
+   "name": "Missing server data (must be configured in Portal)",
+   "logo": null,
+   "locale": "root-AQ",
+   "players": 0,
+   "maxPlayers": 1,
+   "avgPlayers": 0
+  },
+  {
+   "id": "lk57lo",
    "name": "Missing server data (must be configured in Portal)",
    "logo": null,
    "locale": "root-AQ",
@@ -1510,15 +1528,6 @@
    "locale": "root-AQ",
    "players": 0,
    "maxPlayers": 0,
-   "avgPlayers": 0
-  },
-  {
-   "id": "amk7l3",
-   "name": "Missing server data (must be configured in Portal)",
-   "logo": null,
-   "locale": "root-AQ",
-   "players": 0,
-   "maxPlayers": 1,
    "avgPlayers": 0
   },
   {
@@ -1545,7 +1554,7 @@
    "logo": null,
    "locale": "pt-BR",
    "players": 0,
-   "maxPlayers": 1,
+   "maxPlayers": 2,
    "avgPlayers": 0
   },
   {
@@ -1576,6 +1585,15 @@
    "avgPlayers": 0
   },
   {
+   "id": "7bby8ke",
+   "name": "Nextech",
+   "logo": null,
+   "locale": "pt-BR",
+   "players": 0,
+   "maxPlayers": 0,
+   "avgPlayers": 0
+  },
+  {
    "id": "3mdzaz",
    "name": "North Studio",
    "logo": "https://frontend.cfx-services.net/api/servers/icon/3mdzaz/2018827675.png",
@@ -1585,12 +1603,12 @@
    "avgPlayers": 0
   },
   {
-   "id": "zr74e4",
-   "name": "NovamBurgo",
+   "id": "zzexjp",
+   "name": "NP CITY",
    "logo": null,
    "locale": "pt-BR",
    "players": 0,
-   "maxPlayers": 2,
+   "maxPlayers": 1,
    "avgPlayers": 0
   },
   {
@@ -1600,6 +1618,15 @@
    "locale": "pt-BR",
    "players": 0,
    "maxPlayers": 0,
+   "avgPlayers": 0
+  },
+  {
+   "id": "y99vam9",
+   "name": "oNext Development",
+   "logo": null,
+   "locale": "pt-BR",
+   "players": 0,
+   "maxPlayers": 1,
    "avgPlayers": 0
   },
   {
@@ -1630,12 +1657,21 @@
    "avgPlayers": 0
   },
   {
+   "id": "r4jkp7",
+   "name": "OTTERMESH ESTÚDIO",
+   "logo": null,
+   "locale": "pt-BR",
+   "players": 0,
+   "maxPlayers": 1,
+   "avgPlayers": 0
+  },
+  {
    "id": "6aglm6",
    "name": "OXAGON SA",
    "logo": "https://frontend.cfx-services.net/api/servers/icon/6aglm6/-365570628.png",
    "locale": "ar-SA",
    "players": 0,
-   "maxPlayers": 1,
+   "maxPlayers": 2,
    "avgPlayers": 0
   },
   {
@@ -1648,12 +1684,30 @@
    "avgPlayers": 0
   },
   {
+   "id": "r8bqvx",
+   "name": "Pagodeiro DEV",
+   "logo": null,
+   "locale": "root-AQ",
+   "players": 0,
+   "maxPlayers": 1,
+   "avgPlayers": 0
+  },
+  {
    "id": "93958k",
    "name": "Paulistano RP",
    "logo": "https://frontend.cfx-services.net/api/servers/icon/93958k/644009501.png",
    "locale": "pt-BR",
    "players": 0,
    "maxPlayers": 0,
+   "avgPlayers": 0
+  },
+  {
+   "id": "vq359lk",
+   "name": "Periferia Paulista",
+   "logo": null,
+   "locale": "pt-BR",
+   "players": 0,
+   "maxPlayers": 1,
    "avgPlayers": 0
   },
   {
@@ -1725,7 +1779,7 @@
    "logo": null,
    "locale": "pt-BR",
    "players": 0,
-   "maxPlayers": 1,
+   "maxPlayers": 2,
    "avgPlayers": 0
   },
   {
@@ -1744,15 +1798,6 @@
    "locale": "pt-BR",
    "players": 0,
    "maxPlayers": 1,
-   "avgPlayers": 0
-  },
-  {
-   "id": "4gg3pzo",
-   "name": "RP Carioca",
-   "logo": "https://frontend.cfx-services.net/api/servers/icon/4gg3pzo/-180721689.png",
-   "locale": "pt-BR",
-   "players": 0,
-   "maxPlayers": 0,
    "avgPlayers": 0
   },
   {
@@ -1819,6 +1864,15 @@
    "avgPlayers": 0
   },
   {
+   "id": "g6o3ko",
+   "name": "South State RP",
+   "logo": "https://frontend.cfx-services.net/api/servers/icon/g6o3ko/-1584947498.png",
+   "locale": "en-ZA",
+   "players": 0,
+   "maxPlayers": 0,
+   "avgPlayers": 0
+  },
+  {
    "id": "3yyv77z",
    "name": "Sparky Labs",
    "logo": null,
@@ -1864,15 +1918,6 @@
    "avgPlayers": 0
   },
   {
-   "id": "leejp54",
-   "name": "SΛNGUE DΩS DEUSES",
-   "logo": "https://frontend.cfx-services.net/api/servers/icon/leejp54/308989967.png",
-   "locale": "pt-BR",
-   "players": 0,
-   "maxPlayers": 1,
-   "avgPlayers": 0
-  },
-  {
    "id": "gadgv3m",
    "name": "Tears Falls",
    "logo": "https://frontend.cfx-services.net/api/servers/icon/gadgv3m/1026338216.png",
@@ -1888,6 +1933,15 @@
    "locale": "ar-SA",
    "players": 0,
    "maxPlayers": 0,
+   "avgPlayers": 0
+  },
+  {
+   "id": "5oogbad",
+   "name": "Test Server",
+   "logo": null,
+   "locale": "pt-BR",
+   "players": 0,
+   "maxPlayers": 1,
    "avgPlayers": 0
   },
   {
@@ -2013,7 +2067,7 @@
    "logo": null,
    "locale": "es-VE",
    "players": 0,
-   "maxPlayers": 2,
+   "maxPlayers": 0,
    "avgPlayers": 0
   }
  ]
