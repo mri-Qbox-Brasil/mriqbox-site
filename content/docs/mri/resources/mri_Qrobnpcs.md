@@ -24,15 +24,11 @@ Permite assaltar NPCs da cidade apontando uma arma para eles: o ped se rende, fo
 | Recurso | Obrigatório | Observação |
 |---|---|---|
 | `ox_lib` | Sim | Cache, callbacks, `progressCircle`, notificações, `requestAnimDict` |
-| `qbx_core` / `qb-core` | Não | Bridge QB (`bridge/*/qb.lua`) — job do jogador e evento de logout |
-| `ox_core` | Não | Bridge OX (`bridge/*/ox.lua`) |
-| `es_extended` | Não | Bridge ESX (`bridge/*/esx.lua`) |
-| `qb-target` ou `ox_target` | Sim (padrão) | Opção "Roubar" no ped rendido, quando `useInteract = false` |
-| `interact` | Não | Alternativa ao target, quando `useInteract = true` |
+| `qbx_core` | Sim | Emprego do jogador e contagem de policiais em serviço |
+| `qb-target` ou `ox_target` | Sim (padrão) | Opção "Roubar" no ped rendido |
+| `sleepless_interact` | Não | Alternativa ao target, quando `useSleeplessInteract = true` |
 | `ox_inventory` | Não | Usado pelas funções `addCash` e `addItem` de fábrica em `configs/server.lua` |
 | `ps-dispatch` | Não | Usado pela função `dispatch` de fábrica em `configs/client.lua` |
-
-As bridges se auto-selecionam por `GetResourceState`: cada arquivo em `bridge/` só executa se o framework correspondente estiver iniciado. Pelo menos um framework precisa estar presente para as funções `getPlayerJob` e `isBlacklistedJob` existirem.
 
 ---
 
@@ -43,9 +39,9 @@ As bridges se auto-selecionam por `GetResourceState`: cada arquivo em `bridge/` 
    ```
    ensure mri_Qrobnpcs
    ```
-3. Ajuste `configs/server.lua`: as funções `addCash` e `addItem` chamam `ox_inventory` por padrão. Se você usa outro inventário, troque o corpo dessas funções (o objeto do jogador já vem resolvido em `getPlayer(src)`).
+3. Ajuste `configs/server.lua`: as funções `addCash` e `addItem` chamam `ox_inventory` por padrão. Se você usa outro inventário, troque o corpo dessas funções.
 4. Ajuste `configs/client.lua`: a função `dispatch` chama `exports['ps-dispatch']:CustomAlert`. Se usa outro dispatch, troque a chamada.
-5. Garanta que os itens de `lootableItems` (`rolex`, `phone` de fábrica) existam no seu inventário.
+5. Garanta que os itens de `lootableItems` (`rolex`, `phone_black` de fábrica) existam no seu inventário.
 
 Não há SQL. Não há comandos.
 
@@ -57,15 +53,17 @@ Não há SQL. Não há comandos.
 
 | Campo | Tipo | Obrigatório | Descrição |
 |---|---|---|---|
-| `requiredCops` | number | Sim | Quantidade mínima de policiais online para permitir assaltos. `0` desativa a checagem (e também desativa o loop de contagem no servidor) |
+| `requiredCops` | number | Sim | Quantidade mínima de policiais em serviço para permitir assaltos. `0` desativa a checagem (e também desativa o loop de contagem no servidor) |
+| `blacklistedJobs` | tabela de strings | Sim | Empregos e gangues proibidos de assaltar NPCs, conferidos também no servidor. Vazia por padrão |
 
 ### `configs/client.lua`
 
 | Campo | Tipo | Obrigatório | Descrição |
 |---|---|---|---|
-| `useInteract` | bool | Sim | `true` usa o recurso `interact`; `false` (padrão) usa `qb-target` |
+| `useSleeplessInteract` | bool | Sim | `true` usa o `sleepless_interact`; `false` (padrão) usa o target |
 | `targetDistance` | number | Sim | Distância máxima (m) em que o ped reage à mira; acima disso, um ped já rendido se levanta |
-| `blacklistedJobs` | tabela de strings | Sim | Jobs proibidos de assaltar NPCs. Vazia por padrão |
+| `reactionTime` | number | Sim | Tempo (ms) até o ped reagir à mira |
+| `blockedPedTypes` | tabela de números | Sim | Tipos de ped que não podem ser assaltados (polícia, médico, bombeiro...) |
 | `robLength` | number | Sim | Duração da revista, em segundos |
 | `chancePedFlees` | `{min, max}` | Sim | Faixa de chance (%) de o ped fugir em vez de se render |
 | `chancePedFights` | `{min, max}` | Sim | Faixa de chance (%) de o ped partir para cima do jogador |
@@ -80,10 +78,12 @@ Não há SQL. Não há comandos.
 | Campo | Tipo | Obrigatório | Descrição |
 |---|---|---|---|
 | `payOut` | `{min, max}` | Sim | Faixa de dinheiro pago por assalto bem-sucedido |
-| `payOutChance` | `{min, max}` | Sim | Faixa de chance (%) de o NPC ter dinheiro. Se falhar, o jogador recebe a notificação "No Cash!" |
+| `payOutChance` | `{min, max}` | Sim | Faixa de chance (%) de o NPC ter dinheiro. Se falhar, o jogador recebe a notificação "Sem dinheiro!" |
 | `chanceItemsFound` | `{min, max}` | Sim | Faixa de chance (%) de o NPC ter itens |
 | `lootableItems` | tabela | Sim | Itens saqueáveis. Cada entrada: `{ item = 'nome', min = 1, max = 2 }` — um deles é sorteado |
-| `policeJobs` | tabela de strings | Sim | Jobs contados como polícia para o `requiredCops` |
+| `robCooldown` | number | Sim | Espera (s) entre assaltos do mesmo jogador |
+| `pedCooldown` | number | Sim | Tempo (s) em que um ped assaltado não pode ser assaltado de novo |
+| `robDistance` | number | Sim | Distância máxima (m) do ped na hora do pagamento |
 | `addCash` | function(src, amount) | Sim | Entrega o dinheiro. Deve retornar valor verdadeiro em caso de sucesso |
 | `addItem` | function(src, item, amount) | Sim | Entrega o item. Deve retornar valor verdadeiro em caso de sucesso |
 
@@ -95,8 +95,8 @@ As chances funcionam sempre da mesma forma: sorteia-se um limiar dentro da faixa
 
 1. O jogador equipa uma arma de `allowedWeapons`. Se o job dele estiver em `blacklistedJobs`, nada acontece.
 2. Enquanto a arma está na mão, um loop verifica se ele está mirando (mira travada ou livre) em um ped humano válido dentro de `targetDistance`.
-3. Após ~2 s mirando, o assalto começa: a polícia pode ser acionada (`copsChance`) e o ped é sorteado entre render-se, fugir (`chancePedFlees`) ou brigar (`chancePedFights`).
-4. Se o ped se rende, ele levanta as mãos, é congelado e ganha a opção "Roubar" (target ou interact).
+3. Após `reactionTime`, o assalto começa: a polícia pode ser acionada (`copsChance`) e o ped é sorteado entre render-se, fugir (`chancePedFlees`) ou brigar (`chancePedFights`).
+4. Se o ped se rende, ele levanta as mãos, é congelado e ganha a opção "Roubar" no target.
 5. A revista roda um `progressCircle` de `robLength` segundos com a animação `random@shop_robbery / robbery_action_b`.
 6. O servidor valida a distância (≤ 5 m), marca o ped como roubado e paga dinheiro e/ou item conforme as chances.
 7. Ao terminar, o ped se levanta e sorteia de novo entre brigar (`chancePedFights`) e fugir.
@@ -108,7 +108,7 @@ Se o ped brigar, ele recebe atributos de combate agressivos, entra no grupo `HAT
 ## Proteções contra abuso
 
 - **Statebag `robbed`** — todo ped que foi assaltado, fugiu ou brigou recebe `Entity(ped).state.robbed`, e não pode mais ser alvo.
-- **Peds de missão** — peds com `GetEntityPopulationType == 7` (criados por scripts) são ignorados.
+- **Peds de missão** — peds criados por scripts são ignorados.
 - **Só humanos vivos e fora de veículo** — `IsPedHuman`, `IsPedDeadOrDying`, `IsPedInAnyVehicle` e `IsPedAPlayer` são checados.
 - **Validação de distância no servidor** — o callback `xt-robnpcs:server:robNPC` recusa o pagamento se o jogador estiver a mais de 5 m do ped.
 - **Contagem de policiais** — quando `requiredCops > 0`, o servidor recalcula `GlobalState.copCount` a cada 60 s e o client bloqueia o assalto abaixo do mínimo.
@@ -124,11 +124,7 @@ A função `dispatch` de fábrica em `configs/client.lua` chama `exports["ps-dis
 
 ### ox_inventory
 
-As funções `addCash` e `addItem` em `configs/server.lua` chamam `exports.ox_inventory:AddItem` — o dinheiro é entregue como o item `money`. Os comentários no arquivo mostram a alternativa QB/QBX (`player.Functions.AddMoney` / `player.Functions.AddItem`).
-
-### interact
-
-Com `useInteract = true`, a opção "Roubar" é registrada via `exports.interact:AddEntityInteraction` em vez do target.
+As funções `addCash` e `addItem` em `configs/server.lua` chamam `exports.ox_inventory:AddItem` — o dinheiro é entregue como o item `money`.
 
 ---
 
@@ -142,17 +138,9 @@ Executa o pagamento do assalto. Recebe o net ID do ped, valida a distância e ma
 local robbed = lib.callback.await('xt-robnpcs:server:robNPC', false, netID)
 ```
 
-### Evento `xt-robnpcs:client:onUnload`
-
-Libera o ped que está sob assalto. É disparado pelas bridges no logout do jogador (`QBCore:Client:OnPlayerUnload`, `esx:onPlayerLogout`, `ox:playerLogout`).
-
-```lua
-TriggerEvent('xt-robnpcs:client:onUnload')
-```
-
 ### GlobalState `copCount`
 
-O servidor mantém `GlobalState.copCount` com o número de jogadores online cujo job está em `policeJobs`. Só é atualizado se `requiredCops > 0`.
+O servidor mantém `GlobalState.copCount` com o número de policiais em serviço (empregos do tipo `leo`). Só é atualizado se `requiredCops > 0`.
 
 ---
 
@@ -166,11 +154,9 @@ mri_Qrobnpcs/
 ├── server/
 │   └── sv_main.lua      — callback de pagamento, sorteio de dinheiro/itens, contagem de policiais
 ├── configs/
-│   ├── shared.lua       — requiredCops
-│   ├── client.lua       — target/interact, chances, armas, jobs bloqueados, função de dispatch
-│   └── server.lua       — payout, itens saqueáveis, jobs de polícia, funções addCash/addItem
-├── bridge/
-│   ├── client/          — qb.lua, ox.lua, esx.lua (job do jogador, evento de logout)
-│   └── server/          — qb.lua, ox.lua, esx.lua (objeto do jogador, job)
+│   ├── shared.lua       — requiredCops, empregos bloqueados
+│   ├── client.lua       — target/interact, chances, armas, função de dispatch
+│   └── server.lua       — payout, itens saqueáveis, tempos de espera, funções addCash/addItem
+├── locales/             — textos (pt-br e en)
 └── fxmanifest.lua
 ```
