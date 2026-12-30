@@ -29,7 +29,6 @@ Sistema de despacho para polícia e EMS: alertas com blips, sons, lista de chama
 |---|---|---|
 | `qbx_core` | Sim | Framework base. O recurso usa `exports['qb-core']:GetCoreObject()`, resolvido pelo `provide 'qb-core'` do `qbx_core` |
 | `ox_lib` | Sim | Locale, callbacks, keybinds, zonas (`lib.zones`) e comandos (`lib.addCommand`). v3.8.0 ou superior |
-| `PolyZone` | Sim | Declarado no `fxmanifest.lua` (`@PolyZone/client.lua`, `CircleZone`, `BoxZone`) |
 | `interact-sound` | Não | Necessário apenas para os sons `dispatch`, `panicbutton` e `robberysound`. Sem ele, os alertas que usam esses sons ficam mudos |
 
 ---
